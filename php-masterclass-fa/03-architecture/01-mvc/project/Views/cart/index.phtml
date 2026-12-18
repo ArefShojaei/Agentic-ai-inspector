@@ -1,0 +1,26 @@
+<h2>سبد خرید</h2>
+<?php if ($notice !== null): ?>
+    <p class="notice">✅ <?= View::e($notice) ?></p>
+<?php endif; ?>
+<?php if ($cart->isEmpty()): ?>
+    <p>سبد خرید شما خالی است.</p>
+<?php else: ?>
+    <table>
+        <thead>
+        <tr><th>کتاب</th><th>تعداد</th><th>قیمت</th></tr>
+        </thead>
+        <tbody>
+        <?php foreach ($cart->items() as $item): ?>
+            <tr>
+                <td><?= View::e($item['book']->title) ?></td>
+                <td><?= View::e($item['qty']) ?></td>
+                <td><?= View::e(number_format($item['book']->price * $item['qty'])) ?> تومان</td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+    <p><strong>جمع کل: <?= View::e(number_format($cart->total())) ?> تومان</strong> (<?= View::e($cart->count()) ?> جلد)</p>
+    <form method="post" action="/checkout">
+        <button type="submit">ثبت سفارش</button>
+    </form>
+<?php endif; ?>

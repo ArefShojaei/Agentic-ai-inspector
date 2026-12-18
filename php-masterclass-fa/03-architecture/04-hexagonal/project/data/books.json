@@ -1,0 +1,38 @@
+[
+    {
+        "id": 1,
+        "title": "PHP Objects, Patterns, and Practice",
+        "author": "Matt Zandstra",
+        "price": 480000
+    },
+    {
+        "id": 2,
+        "title": "Clean Code (کد تمیز)",
+        "author": "Robert C. Martin",
+        "price": 520000
+    },
+    {
+        "id": 3,
+        "title": "The Pragmatic Programmer",
+        "author": "Hunt & Thomas",
+        "price": 450000
+    },
+    {
+        "id": 4,
+        "title": "Refactoring (بازآرایی کد)",
+        "author": "Martin Fowler",
+        "price": 590000
+    },
+    {
+        "id": 5,
+        "title": "Domain-Driven Design",
+        "author": "Eric Evans",
+        "price": 750000
+    },
+    {
+        "id": 6,
+        "title": "Modern PHP",
+        "author": "Josh Lockhart",
+        "price": 380000
+    }
+]

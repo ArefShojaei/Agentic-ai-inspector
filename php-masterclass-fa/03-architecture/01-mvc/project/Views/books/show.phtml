@@ -1,0 +1,9 @@
+<h2>جزئیات کتاب</h2>
+<article>
+    <h3><?= View::e($book->title) ?></h3>
+    <p>نویسنده: <?= View::e($book->author) ?></p>
+    <p>قیمت: <?= View::e($book->formattedPrice()) ?></p>
+    <form method="post" action="/cart/add/<?= View::e($book->id) ?>">
+        <button type="submit">افزودن به سبد خرید</button>
+    </form>
+</article>

@@ -1,0 +1,9 @@
+<h2>سفارش شما ثبت شد 🎉</h2>
+<p>شماره‌ی سفارش: <strong><?= View::e($order->orderNumber) ?></strong></p>
+<ul>
+    <?php foreach ($order->items as $item): ?>
+        <li><?= View::e($item['book']->title) ?> × <?= View::e($item['qty']) ?></li>
+    <?php endforeach; ?>
+</ul>
+<p><strong>مبلغ پرداختی: <?= View::e(number_format($order->total)) ?> تومان</strong></p>
+<p>زمان ثبت: <?= View::e($order->placedAt) ?></p>

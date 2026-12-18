@@ -1,0 +1,5 @@
+.git/
+*.log
+.run-outputs/
+03-architecture/03-layered/project/data/orders.json
+03-architecture/06-cqrs/project/data/*.json

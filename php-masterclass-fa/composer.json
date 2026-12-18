@@ -1,0 +1,9 @@
+{
+    "name": "php-masterclass-fa/php-masterclass-fa",
+    "description": "مرجع جامع فارسی: الگوهای طراحی، معماری، الگوریتم و ساختمان داده با PHP 8.1+ — بدون هیچ وابستگی",
+    "type": "project",
+    "license": "MIT",
+    "require": { "php": ">=8.1" },
+    "autoload": { "psr-4": { "": "/" } },
+    "config": { "optimize-autoloader": true }
+}

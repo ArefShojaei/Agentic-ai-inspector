@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title><?= View::e($title ?? 'فروشگاه کتاب') ?> | کتاب‌فروشی مِتِد</title>
+</head>
+<body>
+    <header>
+        <h1>📚 کتاب‌فروشی مِتِد</h1>
+        <nav>خانه | <a href="/cart">سبد خرید (<?= View::e($cartCount ?? 0) ?>)</a></nav>
+    </header>
+    <main>
+        <?= $content // محتوای رندرشده‌ی هر صفحه؛ خود قالب‌های فرزند از e() استفاده می‌کنند ?>
+    </main>
+    <footer><small>نسخه‌ی آموزشی MVC — بدون فریم‌ورک</small></footer>
+</body>
+</html>

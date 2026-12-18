@@ -1,0 +1,16 @@
+<h2>فهرست کتاب‌ها</h2>
+<table>
+    <thead>
+    <tr><th>#</th><th>عنوان</th><th>نویسنده</th><th>قیمت</th></tr>
+    </thead>
+    <tbody>
+    <?php foreach ($books as $book): ?>
+        <tr>
+            <td><?= View::e($book->id) ?></td>
+            <td><a href="/book/<?= View::e($book->id) ?>"><?= View::e($book->title) ?></a></td>
+            <td><?= View::e($book->author) ?></td>
+            <td><?= View::e($book->formattedPrice()) ?></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>
