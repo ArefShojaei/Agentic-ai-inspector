@@ -1,0 +1,215 @@
+════════════════════════════════════════════════════════════════
+  MiniFW (Go) — مینی‌فریم‌ورک CMS با سیستم‌های فایل زمینه
+  فقط stdlib · بدون وابستگی خارجی · go 1.22+
+════════════════════════════════════════════════════════════════
+
+── ۱) ثبت‌نام و ورود (Authentication #21-25) ──
+■ POST /register (نویسنده سارا)
+LOG  POST    /register                          201 15µs
+   → 201
+   ← map[message:ثبت‌نام موفق user:map[email:sara@mini.dev id:1 name:سارا احمدی role:writer]]
+■ POST /register (مدیر رضا)
+LOG  POST    /register                          201 4µs
+   → 201
+   ← map[message:ثبت‌نام موفق user:map[email:admin@mini.dev id:2 name:رضا مدیر role:admin]]
+■ POST /register (خواننده مینا)
+LOG  POST    /register                          201 2µs
+   → 201
+   ← map[message:ثبت‌نام موفق user:map[email:mina@mini.dev id:3 name:مینا رستمی role:reader]]
+■ POST /register (اعتبارسنجی ناموفق → 422)
+LOG  POST    /register                          422 2µs
+   → 422
+   ← خطا: map[details:  • name: نام الزامی است
+  • email: قالب ایمیل نامعتبر است
+  • password: حداقل 6 نویسه لازم است
+ error:اعتبارسنجی ناموفق]
+■ POST /register (ایمیل تکراری → 409)
+EVENT  📧 → ایمیل خوش‌آمد به sara@mini.dev
+EVENT  📧 → ایمیل خوش‌آمد به admin@mini.dev
+EVENT  📧 → ایمیل خوش‌آمد به mina@mini.dev
+LOG  POST    /register                          409 3µs
+   → 409
+   ← خطا: map[details:<nil> error:ایمیل sara@mini.dev قبلاً ثبت شده است]
+
+── ۲) ساخت مقاله (draft #69) و انتشار (#70) ──
+LOG  POST    /login                             200 45µs
+■ POST /articles (سارا)
+LOG  POST    /articles                          201 24µs
+   → 201
+   ← map[article:map[authorID:1 id:1 likes:0 slug:آموزش-go-از-صفر status:draft title:آموزش Go از صفر views:0] hint:به‌صورت draft ذخیره شد]
+■ POST /articles (خواننده → 403)
+LOG  POST    /register                          201 3µs
+EVENT  📧 → ایمیل خوش‌آمد به x@x.dev
+LOG  POST    /login                             200 6µs
+LOG  POST    /articles                          403 2µs
+   → 403
+   ← خطا: map[details:<nil> error:نقش شما اجازه‌ی ساخت مقاله ندارد]
+■ POST /articles (بدون لاگین → 401)
+LOG  POST    /articles                          401 1µs
+   → 401
+   ← خطا: map[details:<nil> error:برای این عملیات باید وارد شوید]
+■ (انتشار با سرویس → رویداد article.published + صف اعلان)
+
+── ۳) مشاهده، لایک و دیدگاه (#57 #61 #60) ──
+■ GET /articles/1 (پیش از انتشار → 404)
+LOG  GET     /articles/1                        404 3µs
+   → 404
+   ← خطا: map[details:<nil> error:مقاله منتشرشده‌ای با شناسه 1 نیست]
+■ GET /articles/1 (بعد از انتشار)
+LOG  GET     /articles/1                        200 2µs
+   → 200
+   ← map[article:map[authorID:1 id:1 likes:0 slug:آموزش-go-از-صفر status:published title:آموزش Go از صفر views:1]]
+■ POST /articles/1/like (مینا)
+LOG  POST    /articles/1/like                   200 2µs
+   → 200
+   ← map[message:لایک ثبت شد]
+■ POST /articles/1/comments (مینا → pending)
+LOG  POST    /articles/1/comments               201 7µs
+   → 201
+   ← map[comment:map[articleID:1 id:1 status:pending userID:3] hint:در انتظار تأیید مدیر (pending)]
+■ GET /articles/1/comments (دیدگاه pending دیده نمی‌شود)
+LOG  GET     /articles/1/comments               200 2µs
+   → 200
+   ← map[data:[]]
+
+── ۴) مدیریت: moderate فقط admin (#66) ──
+LOG  POST    /login                             200 4µs
+■ PATCH /comments/1/moderate (سارا نویسنده → 403)
+EVENT  🔔 → اعلان انتشار «آموزش-go-از-صفر» برای دنبال‌کنندگان
+LOG  PATCH   /comments/1/moderate               403 6µs
+   → 403
+   ← خطا: map[details:<nil> error:مدیریت دیدگاه فقط با نقش admin مجاز است]
+■ PATCH /comments/1/moderate (مدیر → approved)
+LOG  PATCH   /comments/1/moderate               200 4µs
+   → 200
+   ← map[comment:map[articleID:1 id:1 status:approved userID:3]]
+■ GET /articles/1/comments (حالا دیده می‌شود)
+LOG  GET     /articles/1/comments               200 1µs
+   → 200
+   ← map[data:[map[articleID:1 id:1 status:approved userID:3]]]
+
+── ۵) ویرایش/حذف با Policy (#37 #147) ──
+■ PUT /articles/1 (مینا → 403)
+LOG  PUT     /articles/1                        403 2µs
+   → 403
+   ← خطا: map[details:<nil> error:فقط نویسنده یا مدیر می‌تواند مقاله را ویرایش کند]
+■ PUT /articles/1 (سارا نویسنده → 200)
+LOG  PUT     /articles/1                        200 4µs
+   → 200
+   ← map[article:map[authorID:1 id:1 likes:1 slug:آموزش-go-از-صفر-تا-انتها status:published title:آموزش Go از صفر تا انتها views:1]]
+■ DELETE /articles/1 (سارا → 200 soft delete)
+LOG  DELETE  /articles/1                        200 2µs
+   → 200
+   ← map[message:مقاله حذف منطقی شد (soft delete)]
+■ GET /articles/1 (بعد از حذف منطقی → 404)
+LOG  GET     /articles/1                        404 5µs
+   → 404
+   ← خطا: map[details:<nil> error:مقاله منتشرشده‌ای با شناسه 1 نیست]
+
+── ۶) داشبورد ادمین و مسیر ناشناخته (#54 #55) ──
+■ GET /admin/dashboard (مدیر)
+LOG  GET     /admin/dashboard                   200 4µs
+   → 200
+   ← map[stats:map[articles:0 pendingComments:0 published:0 users:4]]
+■ GET /admin/dashboard (مینا reader → 403)
+LOG  GET     /admin/dashboard                   403 1µs
+   → 403
+   ← خطا: map[details:<nil> error:داشبورد فقط برای نقش‌های مدیریتی است]
+■ GET /unknown (→ 404)
+LOG  GET     /unknown                           404 9µs
+   → 404
+   ← خطا: map[details:<nil> error:مسیر یافت نشد]
+■ GET /health (→ 200)
+EVENT  📋 → گزارش مدیریت دیدگاه #1 (approved)
+LOG  GET     /health                            200 85µs
+   → 200
+   ← map[app:MiniFW-Go status:ok time:2026-12-18T20:39:47Z]
+
+── ۷) GET /me و خروج (#25) ──
+■ GET /me (سارا)
+LOG  GET     /me                                200 2µs
+   → 200
+   ← map[user:map[email:sara@mini.dev id:1 name:سارا احمدی role:writer]]
+■ POST /logout (سارا)
+LOG  POST    /logout                            200 2µs
+   → 200
+   ← map[message:خروج انجام شد]
+■ GET /me (بعد از خروج → 401)
+LOG  GET     /me                                401 1µs
+   → 401
+   ← خطا: map[details:<nil> error:توکن نامعتبر یا منقضی است]
+
+── ۸) صف کارها: Worker اجرای jobهای عقب‌افتاده ──
+QUEUE  ✅ job «job.welcome.email» برای mina@mini.dev ارسال شد (پس از 1 تلاش)
+QUEUE  ✅ job «job.welcome.email» انجام شد (تلاش 1)
+QUEUE  ✅ job «job.welcome.email» برای x@x.dev ارسال شد (پس از 1 تلاش)
+QUEUE  ✅ job «job.welcome.email» انجام شد (تلاش 1)
+QUEUE  ✅ job «job.notify.followers» برای «آموزش-go-از-صفر» انجام شد
+QUEUE  ✅ job «job.notify.followers» انجام شد (تلاش 1)
+QUEUE  ✅ job «job.welcome.email» برای sara@mini.dev ارسال شد (پس از 2 تلاش)
+QUEUE  ✅ job «job.welcome.email» انجام شد (تلاش 2)
+QUEUE  ✅ job «job.welcome.email» برای admin@mini.dev ارسال شد (پس از 2 تلاش)
+QUEUE  ✅ job «job.welcome.email» انجام شد (تلاش 2)
+
+── ۹) ردپای رویدادها (Audit Trail #49) ──
+AUDIT  user.registered        20:39:47 (payload: map[email:sara@mini.dev userID:1])
+AUDIT  user.registered        20:39:47 (payload: map[email:admin@mini.dev userID:2])
+AUDIT  user.registered        20:39:47 (payload: map[email:mina@mini.dev userID:3])
+AUDIT  article.created        20:39:47 (payload: map[authorID:1 id:1 title:آموزش Go از صفر])
+AUDIT  user.registered        20:39:47 (payload: map[email:x@x.dev userID:4])
+AUDIT  article.published      20:39:47 (payload: map[authorID:1 id:1 slug:آموزش-go-از-صفر])
+AUDIT  article.liked          20:39:47 (payload: map[articleID:1 userID:3])
+AUDIT  comment.created        20:39:47 (payload: map[articleID:1 id:1 userID:3])
+AUDIT  comment.moderated      20:39:47 (payload: map[id:1 status:approved])
+AUDIT  article.updated        20:39:47 (payload: map[id:1 title:آموزش Go از صفر تا انتها])
+AUDIT  article.deleted        20:39:47 (payload: map[id:1])
+
+── ۱۰) جدول لاگ درخواست‌ها (Logger #225) ──
+METHOD   PATH                                 STATUS  USER
+POST     /register                            201     0
+POST     /register                            201     0
+POST     /register                            201     0
+POST     /register                            422     0
+POST     /register                            409     0
+POST     /login                               200     0
+POST     /articles                            201     1
+POST     /register                            201     0
+POST     /login                               200     0
+POST     /articles                            403     3
+POST     /articles                            401     0
+GET      /articles/1                          404     0
+GET      /articles/1                          200     0
+POST     /articles/1/like                     200     3
+POST     /articles/1/comments                 201     3
+GET      /articles/1/comments                 200     0
+POST     /login                               200     0
+PATCH    /comments/1/moderate                 403     1
+PATCH    /comments/1/moderate                 200     2
+GET      /articles/1/comments                 200     0
+PUT      /articles/1                          403     3
+PUT      /articles/1                          200     1
+DELETE   /articles/1                          200     1
+GET      /articles/1                          404     0
+GET      /admin/dashboard                     200     2
+GET      /admin/dashboard                     403     3
+GET      /unknown                             404     0
+GET      /health                              200     0
+GET      /me                                  200     1
+POST     /logout                              200     1
+GET      /me                                  401     0
+
+════════════════ سیستم‌های فعال (فایل زمینه) ══════════════════
+  ✔ Routing #1 · Request #3 · Response #4 · Middleware #5 · Controller #6
+  ✔ Service Container #7 · DI #8 · Config/Env (go.mod+flags) #9-10
+  ✔ Event System #11 · Dispatcher #12 · Observer #13 · Lifecycle #14
+  ✔ Exception/Recover #15 · Helper #17 · Service Provider (boot) #18
+  ✔ Authentication #21 · Authorization #22 · Login #23 · Register #24 · Logout #25 · Token #28
+  ✔ Role #35 · Permission #36 · Policy #37 · Gate #38 · Rate Limiter #39 · CORS #43 · Headers #44
+  ✔ Admin Panel #54 · Dashboard #55 · Article #57 · Comment #60 · Like #61
+  ✔ Moderation #66 · Draft #69 · Publishing #70 · Slug #72
+  ✔ Repository #128 · Validation #134 · Pagination #138 · Soft Delete #147
+  ✔ Queue #169 · Job #170 · Worker #171 · Retry #174 · Failed Jobs #175
+  ✔ Event Bus #182 · Logger #225 · Health Check #232 · Audit Trail #238
+  تعداد مسیرهای ثبت‌شده: 15 · تعداد رویدادها: 11 · jobهای retry شده: 2
+════════════════════════════════════════════════════════════════
+دمو کامل شد — demo-output.txt همین خروجی است.

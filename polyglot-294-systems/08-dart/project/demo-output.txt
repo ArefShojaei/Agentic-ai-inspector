@@ -1,0 +1,526 @@
+╔══════════════════════════════════════════════════════════╗
+║   MiniFW (Dart) — دموی کامل مینی‌فریم‌ورک CMS              ║
+║   MiniFW (Dart) — env: demo                       ║
+╚══════════════════════════════════════════════════════════╝
+
+■■ GET /health
+   → 200  [3ms]
+   ← {
+ "status": "ok",
+ "app": "MiniFW (Dart)"
+}
+
+■■ POST /register
+[21:15:49] AUDIT  [system] user.registered — کاربر مدیر سیستم با نقش admin ثبت شد
+   → 200  [2ms]
+   ← {
+ "message": "ثبت‌نام موفق",
+ "user": {
+  "id": 1,
+  "name": "مدیر سیستم",
+  "email": "admin@mini.dev",
+  "role": "admin"
+ }
+}
+
+■■ POST /register
+[21:15:49] AUDIT  [system] user.registered — کاربر سارا نویسنده با نقش editor ثبت شد
+   → 200  [0ms]
+   ← {
+ "message": "ثبت‌نام موفق",
+ "user": {
+  "id": 2,
+  "name": "سارا نویسنده",
+  "email": "sara@mini.dev",
+  "role": "editor"
+ }
+}
+
+■■ POST /register
+[21:15:49] AUDIT  [system] user.registered — کاربر رضا خواننده با نقش reader ثبت شد
+   → 200  [0ms]
+   ← {
+ "message": "ثبت‌نام موفق",
+ "user": {
+  "id": 3,
+  "name": "رضا خواننده",
+  "email": "reza@mini.dev",
+  "role": "reader"
+ }
+}
+
+■■ POST /register  (باید 422 بدهد)
+[21:15:49] ERROR  HTTP 422: داده ارسالی معتبر نیست
+   → 422  [0ms]
+   ← {
+ "error": "داده ارسالی معتبر نیست",
+ "errors": {
+  "name": [
+   "«name» باید حداقل 3 کاراکتر باشد"
+  ],
+  "email": [
+   "«email» فرمت ایمیل معتبر نیست"
+  ],
+  "password": [
+   "«password» باید حداقل 6 کاراکتر باشد"
+  ],
+  "role": [
+   "«role» فقط یکی از [reader, editor, admin]"
+  ]
+ }
+}
+
+■■ POST /login
+[21:15:49] AUDIT  [user#1] user.login — ورود موفق (admin)
+   → 200  [0ms]
+   ← {
+ "token": "796c84c87628b0f67cf990b9-0",
+ "user": {
+  "id": 1,
+  "name": "مدیر سیستم",
+  "email": "admin@mini.dev",
+  "role": "admin"
+ }
+}
+
+■■ POST /login
+[21:15:49] AUDIT  [user#2] user.login — ورود موفق (editor)
+   → 200  [0ms]
+   ← {
+ "token": "14f7c1b359c8ba04aef03f9b-0",
+ "user": {
+  "id": 2,
+  "name": "سارا نویسنده",
+  "email": "sara@mini.dev",
+  "role": "editor"
+ }
+}
+
+■■ POST /login
+[21:15:49] AUDIT  [user#3] user.login — ورود موفق (reader)
+   → 200  [0ms]
+   ← {
+ "token": "dc71d6fe088362cbb557daa5-0",
+ "user": {
+  "id": 3,
+  "name": "رضا خواننده",
+  "email": "reza@mini.dev",
+  "role": "reader"
+ }
+}
+
+■■ GET /admin/dashboard  (بدون توکن → 401)
+[21:15:49] ERROR  HTTP 401: ابتدا وارد شوید
+   → 401  [0ms]
+   ← {
+ "error": "ابتدا وارد شوید"
+}
+
+■■ POST /categories
+   → 201  [0ms]
+   ← {
+ "id": 1,
+ "name": "برنامه‌نویسی",
+ "createdAt": "2026-12-18T21:15:49.176672"
+}
+
+■■ POST /articles
+[21:15:49] AUDIT  [user#2] article.created — «آموزش Dart از صفر» (draft)
+   → 201  [2ms]
+   ← {
+ "id": 1,
+ "title": "آموزش Dart از صفر",
+ "slug": "aمvزش-dart-aز-صفر",
+ "content": "Dart زبان تایپ‌دار گوگل است و در این مقاله...",
+ "authorId": 2,
+ "categoryId": 1,
+ "status": "draft",
+ "views": 0,
+ "likes": 0,
+ "createdAt": "2026-12-18T21:15:49.179320",
+ "updatedAt": null,
+ "deleted": false
+}
+
+■■ POST /articles
+[21:15:49] AUDIT  [user#2] article.created — «Dart برای بک‌اند» (draft)
+   → 201  [0ms]
+   ← {
+ "id": 2,
+ "title": "Dart برای بک‌اند",
+ "slug": "dart-bرay-bک-and",
+ "content": "با Dart VM می‌توان سرور نوشت و...",
+ "authorId": 2,
+ "categoryId": 1,
+ "status": "draft",
+ "views": 0,
+ "likes": 0,
+ "createdAt": "2026-12-18T21:15:49.180079",
+ "updatedAt": null,
+ "deleted": false
+}
+
+■■ POST /articles  (reader → 403)
+[21:15:49] ERROR  HTTP 403: اجازه‌ی این کار را ندارید
+   → 403  [0ms]
+   ← {
+ "error": "اجازه‌ی این کار را ندارید"
+}
+
+■■ GET /articles/1  (هنوز draft → 404)
+[21:15:49] ERROR  HTTP 404: مقاله پیدا نشد
+   → 404  [1ms]
+   ← {
+ "error": "مقاله پیدا نشد"
+}
+
+■■ POST /articles/1/publish  (انتشار توسط نویسنده)
+[21:15:49] AUDIT  [user#2] article.published — مقاله «آموزش Dart از صفر»
+   → 200  [0ms]
+   ← {
+ "message": "منتشر شد",
+ "slug": "aمvزش-dart-aز-صفر"
+}
+
+■■ POST /articles/2/publish
+[21:15:49] AUDIT  [user#2] article.published — مقاله «Dart برای بک‌اند»
+   → 200  [0ms]
+   ← {
+ "message": "منتشر شد",
+ "slug": "dart-bرay-bک-and"
+}
+
+■■ GET /articles/1  (بعد از انتشار + شمارش بازدید)
+   → 200  [0ms]
+   ← {
+ "id": 1,
+ "title": "آموزش Dart از صفر",
+ "slug": "aمvزش-dart-aز-صفر",
+ "content": "Dart زبان تایپ‌دار گوگل است و در این مقاله...",
+ "authorId": 2,
+ "categoryId": 1,
+ "status": "published",
+ "views": 1,
+ "likes": 0,
+ "createdAt": "2026-12-18T21:15:49.179320",
+ "updatedAt": "2026-12-18T21:15:49.182415",
+ "deleted": false
+}
+
+■■ GET /articles/1
+   → 200  [0ms]
+   ← {
+ "id": 1,
+ "title": "آموزش Dart از صفر",
+ "slug": "aمvزش-dart-aز-صفر",
+ "content": "Dart زبان تایپ‌دار گوگل است و در این مقاله...",
+ "authorId": 2,
+ "categoryId": 1,
+ "status": "published",
+ "views": 2,
+ "likes": 0,
+ "createdAt": "2026-12-18T21:15:49.179320",
+ "updatedAt": "2026-12-18T21:15:49.182415",
+ "deleted": false
+}
+
+■■ GET /articles?page=1  (صفحه ۱ (۳تایی))
+   → 200  [2ms]
+   ← {
+ "data": [
+  {
+   "id": 2,
+   "title": "Dart برای بک‌اند",
+   "slug": "dart-bرay-bک-and",
+   "content": "با Dart VM می‌توان سرور نوشت و...",
+   "authorId": 2,
+   "categoryId": 1,
+   "status": "published",
+   "views": 0,
+   "likes": 0,
+   "createdAt": "2026-12-18T21:15:49.180079",
+   "updatedAt": "2026-12-18T21:15:49.182775",
+   "deleted": false
+  },
+  {
+   "id": 1,
+   "title": "آموزش Dart از صفر",
+   "slug": "aمvزش-dart-aز-صفر",
+   "content": "Dart زبان تایپ‌دار گوگل است و در این مقاله...",
+   "authorId": 2,
+   "categoryId": 1,
+   "status": "published",
+   "views": 2,
+   "likes": 0,
+   "createdAt": "2026-12-18T21:15:49.179320",
+   "updatedAt": "2026-12-18T21:15:49.182415",
+   "deleted": false
+  }
+ ],
+ "meta": {
+  "current_page": 1,
+  "per_page": 3,
+  "total": 2,
+  "last_page": 1
+ }
+}
+
+■■ GET /articles?page=2  (صفحه ۲ — خالی)
+   → 200  [0ms]
+   ← {
+ "data": [],
+ "meta": {
+  "current_page": 2,
+  "per_page": 3,
+  "total": 2,
+  "last_page": 1
+ }
+}
+
+■■ GET /articles?search=Dart  (جستجو)
+   → 200  [0ms]
+   ← {
+ "data": [
+  {
+   "id": 2,
+   "title": "Dart برای بک‌اند",
+   "slug": "dart-bرay-bک-and",
+   "content": "با Dart VM می‌توان سرور نوشت و...",
+   "authorId": 2,
+   "categoryId": 1,
+   "status": "published",
+   "views": 0,
+   "likes": 0,
+   "createdAt": "2026-12-18T21:15:49.180079",
+   "updatedAt": "2026-12-18T21:15:49.182775",
+   "deleted": false
+  },
+  {
+   "id": 1,
+   "title": "آموزش Dart از صفر",
+   "slug": "aمvزش-dart-aز-صفر",
+   "content": "Dart زبان تایپ‌دار گوگل است و در این مقاله...",
+   "authorId": 2,
+   "categoryId": 1,
+   "status": "published",
+   "views": 2,
+   "likes": 0,
+   "createdAt": "2026-12-18T21:15:49.179320",
+   "updatedAt": "2026-12-18T21:15:49.182415",
+   "deleted": false
+  }
+ ],
+ "meta": {
+  "current_page": 1,
+  "per_page": 3,
+  "total": 2,
+  "last_page": 1
+ }
+}
+
+■■ PUT /articles/1
+   → 200  [0ms]
+   ← {
+ "id": 1,
+ "title": "آموزش کامل Dart از صفر",
+ "slug": "aمvزش-کaمل-dart-aز-صفر",
+ "content": "Dart زبان تایپ‌دار گوگل است و در این مقاله...",
+ "authorId": 2,
+ "categoryId": 1,
+ "status": "published",
+ "views": 2,
+ "likes": 0,
+ "createdAt": "2026-12-18T21:15:49.179320",
+ "updatedAt": "2026-12-18T21:15:49.187461",
+ "deleted": false
+}
+
+■■ PUT /articles/1  (غیرنویسنده → 403)
+[21:15:49] ERROR  HTTP 403: فقط نویسنده یا ادمین می‌تواند ویرایش کند
+   → 403  [0ms]
+   ← {
+ "error": "فقط نویسنده یا ادمین می‌تواند ویرایش کند"
+}
+
+■■ POST /articles/1/like
+   → 200  [0ms]
+   ← {
+ "likes": 1,
+ "liked": true
+}
+
+■■ POST /articles/1/like
+   → 200  [0ms]
+   ← {
+ "likes": 2,
+ "liked": true
+}
+
+■■ POST /articles/1/comments
+   → 201  [0ms]
+   ← {
+ "message": "دیدگاه ثبت شد و در انتظار تأیید است",
+ "id": 1
+}
+
+■■ POST /articles/1/comments
+   → 201  [0ms]
+   ← {
+ "message": "دیدگاه ثبت شد و در انتظار تأیید است",
+ "id": 2
+}
+
+■■ GET /articles/1/comments  (هنوز تأیید نشده → خالی)
+   → 200  [0ms]
+   ← {
+ "data": []
+}
+
+■■ PATCH /comments/1/moderate  (reader → 403)
+[21:15:49] ERROR  HTTP 403: تأیید دیدگاه فقط برای ادمین/ویراستار
+   → 403  [0ms]
+   ← {
+ "error": "تأیید دیدگاه فقط برای ادمین/ویراستار"
+}
+
+■■ PATCH /comments/1/moderate
+[21:15:49] AUDIT  [user#2] comment.moderated — دیدگاه #1 → approved
+   → 200  [0ms]
+   ← {
+ "id": 1,
+ "status": "approved"
+}
+
+■■ PATCH /comments/2/moderate
+[21:15:49] AUDIT  [user#1] comment.moderated — دیدگاه #2 → rejected
+   → 200  [0ms]
+   ← {
+ "id": 2,
+ "status": "rejected"
+}
+
+■■ GET /articles/1/comments  (فقط تأییدشده‌ها)
+   → 200  [0ms]
+   ← {
+ "data": [
+  {
+   "id": 1,
+   "articleId": 1,
+   "authorId": 3,
+   "content": "مقاله فوق‌العاده‌ای بود!",
+   "status": "approved",
+   "createdAt": "2026-12-18T21:15:49.188498"
+  }
+ ]
+}
+
+■■ GET /admin/dashboard  (editor → 403)
+[21:15:49] ERROR  HTTP 403: فقط ادمین
+   → 403  [0ms]
+   ← {
+ "error": "فقط ادمین"
+}
+
+■■ GET /admin/dashboard  (ادمین OK)
+   → 200  [0ms]
+   ← {
+ "totalArticles": 2,
+ "published": 2,
+ "pendingComments": 0,
+ "totalViews": 2
+}
+
+■■ POST /admin/ping-flaky
+   → 200  [0ms]
+   ← {
+ "message": "job به صف اضافه شد"
+}
+
+■■ DELETE /articles/2  (reader → 403)
+[21:15:49] ERROR  HTTP 403: حذف مقاله فقط برای ادمین مجاز است
+   → 403  [0ms]
+   ← {
+ "error": "حذف مقاله فقط برای ادمین مجاز است"
+}
+
+■■ DELETE /articles/2  (soft delete)
+[21:15:49] AUDIT  [user#1] article.deleted — مقاله #2 (soft delete)
+   → 200  [0ms]
+   ← {
+ "message": "مقاله حذف (منطقی) شد"
+}
+
+■■ GET /articles/2  (بعد از حذف → 404)
+[21:15:49] ERROR  HTTP 404: مقاله پیدا نشد
+   → 404  [0ms]
+   ← {
+ "error": "مقاله پیدا نشد"
+}
+
+■■ GET /no-such-route
+   → 404  [0ms]
+   ← {
+ "error": "مسیر «/no-such-route» پیدا نشد"
+}
+
+── Worker صف (Queue #169): پردازش jobها با Retry (#174)
+[21:15:49] INFO   job: ایمیل خوش‌آمد به مدیر سیستم ارسال شد ✉️
+[21:15:49] INFO   job: ایمیل خوش‌آمد به سارا نویسنده ارسال شد ✉️
+[21:15:49] INFO   job: ایمیل خوش‌آمد به رضا خواننده ارسال شد ✉️
+[21:15:49] INFO   job: اعلان انتشار «آموزش Dart از صفر» برای دنبال‌کنندگان
+[21:15:49] INFO   job: اعلان انتشار «Dart برای بک‌اند» برای دنبال‌کنندگان
+[21:15:49] INFO   job: flaky.service بعد از 2 تلاش موفق شد
+
+══ لاگ اپلیکیشن (Logger #225):
+  [21:15:49] AUDIT  [system] user.registered — کاربر مدیر سیستم با نقش admin ثبت شد
+  [21:15:49] AUDIT  [system] user.registered — کاربر سارا نویسنده با نقش editor ثبت شد
+  [21:15:49] AUDIT  [system] user.registered — کاربر رضا خواننده با نقش reader ثبت شد
+  [21:15:49] ERROR  HTTP 422: داده ارسالی معتبر نیست
+  [21:15:49] AUDIT  [user#1] user.login — ورود موفق (admin)
+  [21:15:49] AUDIT  [user#2] user.login — ورود موفق (editor)
+  [21:15:49] AUDIT  [user#3] user.login — ورود موفق (reader)
+  [21:15:49] ERROR  HTTP 401: ابتدا وارد شوید
+  [21:15:49] AUDIT  [user#2] article.created — «آموزش Dart از صفر» (draft)
+  [21:15:49] AUDIT  [user#2] article.created — «Dart برای بک‌اند» (draft)
+  [21:15:49] ERROR  HTTP 403: اجازه‌ی این کار را ندارید
+  [21:15:49] ERROR  HTTP 404: مقاله پیدا نشد
+  [21:15:49] AUDIT  [user#2] article.published — مقاله «آموزش Dart از صفر»
+  [21:15:49] AUDIT  [user#2] article.published — مقاله «Dart برای بک‌اند»
+  [21:15:49] ERROR  HTTP 403: فقط نویسنده یا ادمین می‌تواند ویرایش کند
+  [21:15:49] ERROR  HTTP 403: تأیید دیدگاه فقط برای ادمین/ویراستار
+  [21:15:49] AUDIT  [user#2] comment.moderated — دیدگاه #1 → approved
+  [21:15:49] AUDIT  [user#1] comment.moderated — دیدگاه #2 → rejected
+  [21:15:49] ERROR  HTTP 403: فقط ادمین
+  [21:15:49] ERROR  HTTP 403: حذف مقاله فقط برای ادمین مجاز است
+  [21:15:49] AUDIT  [user#1] article.deleted — مقاله #2 (soft delete)
+  [21:15:49] ERROR  HTTP 404: مقاله پیدا نشد
+  [21:15:49] INFO   job: ایمیل خوش‌آمد به مدیر سیستم ارسال شد ✉️
+  [21:15:49] INFO   job: ایمیل خوش‌آمد به سارا نویسنده ارسال شد ✉️
+  [21:15:49] INFO   job: ایمیل خوش‌آمد به رضا خواننده ارسال شد ✉️
+  [21:15:49] INFO   job: اعلان انتشار «آموزش Dart از صفر» برای دنبال‌کنندگان
+  [21:15:49] INFO   job: اعلان انتشار «Dart برای بک‌اند» برای دنبال‌کنندگان
+  [21:15:49] INFO   job: flaky.service بعد از 2 تلاش موفق شد
+
+══ Audit Trail (رویدادهای امنیتی #67):
+  21:15:49 | [system] user.registered — کاربر مدیر سیستم با نقش admin ثبت شد
+  21:15:49 | [system] user.registered — کاربر سارا نویسنده با نقش editor ثبت شد
+  21:15:49 | [system] user.registered — کاربر رضا خواننده با نقش reader ثبت شد
+  21:15:49 | [user#1] user.login — ورود موفق (admin)
+  21:15:49 | [user#2] user.login — ورود موفق (editor)
+  21:15:49 | [user#3] user.login — ورود موفق (reader)
+  21:15:49 | [user#2] article.created — «آموزش Dart از صفر» (draft)
+  21:15:49 | [user#2] article.created — «Dart برای بک‌اند» (draft)
+  21:15:49 | [user#2] article.published — مقاله «آموزش Dart از صفر»
+  21:15:49 | [user#2] article.published — مقاله «Dart برای بک‌اند»
+  21:15:49 | [user#2] comment.moderated — دیدگاه #1 → approved
+  21:15:49 | [user#1] comment.moderated — دیدگاه #2 → rejected
+  21:15:49 | [user#1] article.deleted — مقاله #2 (soft delete)
+
+══ سیستم‌های فعال (نقشه‌ی فایل زمینه):
+  ✓ Routing #1 · Request #3 · Response #4 · Middleware #5 · Controller #6
+  ✓ Container #7 · DI #8 · Config #9 · Env #10 · Event #11-13 · Lifecycle #14 · Exception #15
+  ✓ Auth #21-25 · Token #28 · Role #35 · Permission #36 · Policy #37 · RateLimiter #39
+  ✓ Repository #128 · Validation #134 · Pagination #138 · SoftDelete #147
+  ✓ Article #57 · Category #58 · Comment #60 · Like #61 · Moderation #66 · Audit #67 · Draft #69 · Publish #70 · Slug #72
+  ✓ Queue #169 · Job #170 · Worker #171 · Retry #174 · Logger #225 · Health #232
+

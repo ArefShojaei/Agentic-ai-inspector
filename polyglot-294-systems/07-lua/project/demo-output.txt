@@ -1,0 +1,55 @@
+
+■■ GET /health
+   → 200
+   ← {"status":"ok"}
+
+■■ POST /login
+   → 200
+   ← {"token":"1797628548-12861"}
+
+■■ POST /articles (draft)
+   → 403
+   ← {"error":"مجوز ساخت مقاله ندارید"}
+
+■■ GET /articles/1 (draft→404)
+   → 404
+   ← {"error":"مقاله یافت نشد"}
+
+■■ POST /articles/1/publish
+   → 404
+   ← {"error":"مقاله یافت نشد"}
+
+■■ GET /articles/1
+   → 404
+   ← {"error":"مقاله یافت نشد"}
+
+■■ POST /articles/1/comments
+   → 500
+   ← {"error":"07-lua/project/minifw.lua:208: attempt to index a nil value (field 'user')"}
+
+■■ POST /articles بدون ورود (401)
+   → 403
+   ← {"error":"مجوز ساخت مقاله ندارید"}
+
+■■ PATCH /comments/1/moderate (admin)
+   → 403
+   ← {"error":"مجوز ندارید"}
+
+■■ PATCH بدون moderate-perm (403)
+   → 403
+   ← {"error":"مجوز ندارید"}
+
+═══ لاگ (#225) ═══
+  [info] GET /health → 200
+  [info] POST /login → 200
+  [info] POST /articles → 403
+  [info] GET /articles/1 → 404
+  [info] POST /articles/1/publish → 404
+  [info] GET /articles/1 → 404
+  [error] 500: 07-lua/project/minifw.lua:208: attempt to index a nil value (field 'user')
+  [info] POST /articles → 403
+  [info] POST /login → 200
+  [info] PATCH /comments/1/moderate → 403
+  [info] PATCH /comments/1/moderate → 403
+
+═══ رویدادها (audit) ═══

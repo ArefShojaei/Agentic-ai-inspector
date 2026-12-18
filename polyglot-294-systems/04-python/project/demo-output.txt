@@ -1,0 +1,84 @@
+
+■■ GET /health
+   → 200
+   ← {"status": "ok", "app": "MiniFW-Py"}
+
+■■ POST /register
+   → 200
+   ← {"message": "ثبت‌نام موفق", "user": {"id": 3, "name": "کاربر تازه", "email": "n@u.dev", "role": "reader"}}
+
+■■ POST /login (editor)
+   → 200
+   ← {"token": "7618df443ed5e02a3504001f014b3daa", "user": {"id": 2, "name": "سارا", "email": "sara@mini.dev", "role": "editor"}}
+
+■■ POST /articles (draft)
+   → 200
+   ← {"id": 1, "title": "آموزش Python", "content": "Python زبان همه‌کاره است و ...", "slug": "آموزش-python", "authorId": 2, "categoryId": null, "status": "
+
+■■ GET /articles/1 (draft→404)
+   → 404
+   ← {"error": "مقاله یافت نشد"}
+
+■■ POST /articles/1/publish
+   → 200
+   ← {"id": 1, "title": "آموزش Python", "content": "Python زبان همه‌کاره است و ...", "slug": "آموزش-python", "authorId": 2, "categoryId": null, "status": "
+
+■■ GET /articles/1
+   → 200
+   ← {"id": 1, "title": "آموزش Python", "content": "Python زبان همه‌کاره است و ...", "slug": "آموزش-python", "authorId": 2, "categoryId": null, "status": "
+
+■■ POST /articles/1/comments
+   → 200
+   ← {"message": "دیدگاه ثبت شد و منتظر تأیید است", "comment": {"id": 1, "articleId": 1, "userId": 2, "content": "عالی بود ممنون!", "status": "pending", "c
+
+■■ GET /articles/1/comments (pending→خالی)
+   → 200
+   ← {"data": []}
+
+■■ PATCH /comments/1/moderate
+   → 200
+   ← {"id": 1, "articleId": 1, "userId": 2, "content": "عالی بود ممنون!", "status": "approved", "createdAt": "2026-12-18T21:15:48"}
+
+■■ GET /articles/1/comments (بعد تأیید)
+   → 200
+   ← {"data": [{"id": 1, "articleId": 1, "userId": 2, "content": "عالی بود ممنون!", "status": "approved", "createdAt": "2026-12-18T21:15:48"}]}
+
+■■ POST /articles بدون توکن (401)
+   → 401
+   ← {"error": "برای این مسیر باید وارد شوید"}
+
+■■ GET /not-exists (404)
+   → 404
+   ← {"error": "مسیر «GET /not-exists» یافت نشد"}
+
+■■ POST /register غلط (422)
+   → 422
+   ← {"error": "اعتبارسنجی ناموفق", "errors": {"name": ["«name» min مشکل دارد"], "email": ["«email» email مشکل دارد"], "password": ["«password» min مشکل دا
+
+■■ PUT /articles/1 توسط سارا (خودش)
+   → 200
+   ← {"id": 1, "title": "آموزش Python ویرایش", "content": "Python زبان همه‌کاره است و ...", "slug": "آموزش-python", "authorId": 2, "categoryId": null, "sta
+
+■■ GET /admin/dashboard (admin)
+   → 200
+   ← {"articles": 1, "pendingComments": 0, "users": 3}
+
+═══ لاگ اپلیکیشن (#225) ═══
+  🔔 رویداد مقاله #1
+  📝 POST /articles → 200 (0.2ms)
+  ⛔ 404: مقاله یافت نشد
+  🔔 رویداد مقاله #1
+  📝 POST /articles/1/publish → 200 (0.0ms)
+  🔔 دیدگاه جدید (pending)
+  📝 POST /articles/1/comments → 200 (0.0ms)
+  📝 PATCH /comments/1/moderate → 200 (0.0ms)
+  📝 POST /articles → 401 (0.0ms)
+  ⛔ 404: مسیر «GET /not-exists» یافت نشد
+  ⛔ 422: اعتبارسنجی ناموفق
+  📝 PUT /articles/1 → 200 (0.0ms)
+  📝 GET /admin/dashboard → 200 (0.0ms)
+  📧 (queue) ایمیل به n@u.dev
+
+═══ سیستم‌های فعال ═══
+Routing#1 Response#4 Middleware#5 Container#7 DI#8 Events#11-13 Auth#21-40
+Validation#134 Repository#128 SoftDelete#147 Queue#169-175 CMS#57-72 Slug#72

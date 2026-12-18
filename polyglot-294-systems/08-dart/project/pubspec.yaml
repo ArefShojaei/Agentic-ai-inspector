@@ -1,0 +1,6 @@
+name: minifw
+description: مینی‌فریم‌ورک CMS نوشته‌شده با Dart خالص (فقط stdlib) — بسته آموزشی polyglot-294-systems
+version: 1.0.0
+environment:
+  sdk: ^3.0.0
+# بدون هیچ وابستگی خارجی — فقط stdlib

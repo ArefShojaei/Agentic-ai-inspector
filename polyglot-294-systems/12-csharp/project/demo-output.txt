@@ -1,0 +1,216 @@
+══════════════════════════════════════════════════
+  MiniFW-CSharp — دموی کامل CMS (env: demo)
+══════════════════════════════════════════════════
+
+■■ سلامت سامانه  (GET /health)
+   → 200 OK
+   ← { status = ok, app = MiniFW-CSharp, env = demo }
+
+■■ ثبت‌نام موفق  (POST /register)
+   → 200 OK
+   ← { message = ثبت‌نام موفق, user = { Id = 5, Name = کاربر جدید, Email = new@user.dev, role = Reader } }
+
+■■ ثبت‌نام نامعتبر (422)  (POST /register)
+   → 422 Unprocessable
+   ← { error = name: حداقل 2 کاراکتر; email: قالب ایمیل نامعتبر است; password: حداقل 4 کاراکتر }
+
+■■ ورود admin  (POST /login)
+   → 200 OK
+   ← { token = 51bcca4e42478a295a6d4c41-1, user = { Id = 1, Name = مدیر سامانه, Email = admin@mini.dev, role = Admin } }
+
+■■ ورود editor  (POST /login)
+   → 200 OK
+   ← { token = 87fe4e89c3cbcf31bd78aa4b-2, user = { Id = 2, Name = سارا نویسنده, Email = sara@mini.dev, role = Editor } }
+
+■■ ورود reader  (POST /login)
+   → 200 OK
+   ← { token = 1e58f15ceec7c84753a6cdb4-3, user = { Id = 3, Name = رضا خواننده, Email = reza@mini.dev, role = Reader } }
+
+■■ ورود با رمز غلط (401)  (POST /login)
+   → 401 Unauthorized
+   ← { error = ایمیل یا رمز اشتباه است }
+
+■■ بدون لاگین روی مسیر عمومی  (GET /articles)
+   → 200 OK
+   ← { data = [
+
+   ], page = 1, perPage = 5, total = 0, totalPages = 0 }
+
+■■ بدون token (401)  (POST /articles)
+   → 401 Unauthorized
+   ← { error = ابتدا وارد شوید (token لازم است) }
+
+■■ ساخت مقاله (editor)  (POST /articles)
+   → 201 Created
+   ← { message = مقاله ساخته شد (پیش‌نویس), article = { Id = 1, AuthorId = 2, Title = آموزش C# از صفر, Slug = آموزش-c-از-صفر, Body = در این مقاله مبانی C# را می‌آموزیم., Status = draft, CreatedAt = 21:16:06, Deleted = False } }
+
+■■ ساخت مقاله‌ی دوم  (POST /articles)
+   → 201 Created
+   ← { message = مقاله ساخته شد (پیش‌نویس), article = { Id = 2, AuthorId = 2, Title = الگوهای طراحی در NET., Slug = الگوهای-طراحی-در-net, Body = متن مقاله‌ی دوم برای نمونه‌گیری., Status = draft, CreatedAt = 21:16:06, Deleted = False } }
+
+■■ عنوان/بدنه‌ی خیلی کوتاه (422)  (POST /articles)
+   → 422 Unprocessable
+   ← { error = title: حداقل 3 کاراکتر; body: حداقل 10 کاراکتر }
+
+■■ لیست مقاله‌های منتشرشده — هنوز خالی (draft)  (GET /articles)
+   → 200 OK
+   ← { data = [
+
+   ], page = 1, perPage = 5, total = 0, totalPages = 0 }
+
+■■ ویرایش مقاله توسط نویسنده‌ی خودش  (PUT /articles/1)
+   → 200 OK
+   ← { message = مقاله به‌روزرسانی شد, article = { Id = 1, AuthorId = 2, Title = آموزش C# از صفر تا کدنویسی واقعی, Slug = آموزش-c-از-صفر-تا-کدنویسی-واقعی, Body = نسخه‌ی ویرایش‌شده‌ی مقاله با محتوای کامل‌تر., Status = draft, CreatedAt = 21:16:06, Deleted = False } }
+
+■■ ویرایش توسط غیرنویسنده (403)  (PUT /articles/1)
+   → 403 Forbidden
+   ← { error = نقش «Reader» برای «articles.update» کافی نیست }
+
+※ مقاله 1 منتشر شد (publish داخلی)
+
+■■ لیست مقاله‌های منتشرشده  (GET /articles)
+   → 200 OK
+   ← { data = [
+     { Id = 1, Title = آموزش C# از صفر تا کدنویسی واقعی, Slug = آموزش-c-از-صفر-تا-کدنویسی-واقعی, Status = published, AuthorId = 2, likes = 0 }
+   ], page = 1, perPage = 5, total = 1, totalPages = 1 }
+
+■■ ثبت دیدگاه  (POST /articles/1/comments)
+   → 201 Created
+   ← { message = دیدگاه ثبت شد (در انتظار تأیید), comment = { Id = 1, ArticleId = 1, UserId = 3, Text = مقاله‌ی فوق‌العاده‌ای بود!, Status = pending, CreatedAt = 21:16:06, Deleted = False } }
+
+■■ دیدگاه مشکوک (spam)  (POST /articles/1/comments)
+   → 201 Created
+   ← { message = دیدگاه ثبت شد (در انتظار تأیید), comment = { Id = 2, ArticleId = 1, UserId = 3, Text = تبلیغ فروشگاه تقلبی ..., Status = pending, CreatedAt = 21:16:06, Deleted = False } }
+
+■■ دیدگاه خیلی کوتاه (422)  (POST /articles/1/comments)
+   → 422 Unprocessable
+   ← { error = text: حداقل 3 کاراکتر }
+
+■■ moderate توسط editor (403)  (PATCH /comments/1/moderate)
+   → 403 Forbidden
+   ← { error = نقش «Editor» برای «comments.moderate» کافی نیست }
+
+■■ تأیید دیدگاه توسط admin  (PATCH /comments/1/moderate)
+   → 200 OK
+   ← { message = نتیجه‌ی بازبینی, comment = { Id = 1, ArticleId = 1, UserId = 3, Text = مقاله‌ی فوق‌العاده‌ای بود!, Status = approved, CreatedAt = 21:16:06, Deleted = False } }
+
+■■ رد دیدگاه spam توسط admin  (PATCH /comments/2/moderate)
+   → 200 OK
+   ← { message = نتیجه‌ی بازبینی, comment = { Id = 2, ArticleId = 1, UserId = 3, Text = تبلیغ فروشگاه تقلبی ..., Status = rejected, CreatedAt = 21:16:06, Deleted = False } }
+
+■■ لایک مقاله  (POST /articles/1/like)
+   → 200 OK
+   ← { message = لایک ثبت شد, likes = 1 }
+
+■■ لایک دوباره (toggle-off)  (POST /articles/1/like)
+   → 200 OK
+   ← { message = لایک برداشته شد, likes = 0 }
+
+■■ لایک مجدد  (POST /articles/1/like)
+   → 200 OK
+   ← { message = لایک ثبت شد, likes = 1 }
+
+■■ لایک مقاله‌ی ناموجود (404)  (POST /articles/99/like)
+   → 404 Not Found
+   ← { error = مقاله یافت نشد }
+
+■■ داشبورد توسط reader (403)  (GET /admin/dashboard)
+   → 403 Forbidden
+   ← { error = نقش «Reader» برای «admin.dashboard» کافی نیست }
+
+■■ داشبورد admin  (GET /admin/dashboard)
+   → 200 OK
+   ← { TotalArticles = 2, Published = 1, Drafts = 1, TotalComments = 2, PendingComments = 0, TotalLikes = 1, TopAuthors = [
+     { AuthorId = 2, Articles = 2 }
+   ] }
+
+■■ حذف نرم مقاله توسط نویسنده  (DELETE /articles/3)
+   → 200 OK
+   ← { message = مقاله 3 حذف (نرم) شد }
+
+■■ حذف توسط غیرنویسنده (403)  (DELETE /articles/1)
+   → 403 Forbidden
+   ← { error = نقش «Reader» برای «articles.delete» کافی نیست }
+
+■■ مسیر ناشناخته (404)  (GET /unknown/path)
+   → 404 Not Found
+   ← { error = مسیر «GET /unknown/path» یافت نشد }
+
+──────── پردازش صف Jobها (Queue#169 / Job#170 / Retry#174) ────────
+  [worker] job «notify-followers» اجرا شد (تلاش 1) ✓
+  [worker] job «notify-followers» اجرا شد (تلاش 1) ✓
+  [worker] job «spam-check» اجرا شد (تلاش 1) ✓
+  [worker] job «spam-check» شکست خورد (تلاش 1) → دوباره در صف (Retry#174)
+  [worker] job «notify-followers» اجرا شد (تلاش 1) ✓
+  [worker] job «purge-cache» اجرا شد (تلاش 1) ✓
+  [worker] job «spam-check» شکست خورد (تلاش 2) → دوباره در صف (Retry#174)
+  [worker] job «spam-check» اجرا شد (تلاش 3) ✓
+
+──────── لاگ دسترسی به درخواست‌ها ────────
+METHOD  PATH                              STATUS    MS
+GET     /health                              200     1
+POST    /register                            200     2
+POST    /login                               200     0
+POST    /login                               200     0
+POST    /login                               200     0
+GET     /articles                            200     3
+POST    /articles                            201     2
+POST    /articles                            201     2
+GET     /articles                            200     0
+PUT     /articles/1                          200     0
+GET     /articles                            200     0
+POST    /articles/1/comments                 201     0
+POST    /articles/1/comments                 201     0
+PATCH   /comments/1/moderate                 200     0
+PATCH   /comments/2/moderate                 200     0
+POST    /articles/1/like                     200     0
+POST    /articles/1/like                     200     0
+POST    /articles/1/like                     200     0
+GET     /admin/dashboard                     200     3
+DELETE  /articles/3                          200     0
+
+──────── رویدادهای audit (Event#11-13 + Logger) ────────
+  • auth.register: user:5 (new@user.dev)
+  • auth.login: user:1 (admin@mini.dev)
+  • auth.login: user:2 (sara@mini.dev)
+  • auth.login: user:3 (reza@mini.dev)
+  • article.created: Article { Id = 1, AuthorId = 2, Title = آموزش C# از صفر, Slug = آموزش-c-از-صفر, Body = در این مقاله مبانی C# را می‌آموزیم., Status = draft, CreatedAt = 12/18/2026 21:16:06, Deleted = False }
+  • article.created: Article { Id = 2, AuthorId = 2, Title = الگوهای طراحی در NET., Slug = الگوهای-طراحی-در-net, Body = متن مقاله‌ی دوم برای نمونه‌گیری., Status = draft, CreatedAt = 12/18/2026 21:16:06, Deleted = False }
+  • article.updated: Article { Id = 1, AuthorId = 2, Title = آموزش C# از صفر تا کدنویسی واقعی, Slug = آموزش-c-از-صفر-تا-کدنویسی-واقعی, Body = نسخه‌ی ویرایش‌شده‌ی مقاله با محتوای کامل‌تر., Status = draft, CreatedAt = 12/18/2026 21:16:06, Deleted = False }
+  • article.published: Article { Id = 1, AuthorId = 2, Title = آموزش C# از صفر تا کدنویسی واقعی, Slug = آموزش-c-از-صفر-تا-کدنویسی-واقعی, Body = نسخه‌ی ویرایش‌شده‌ی مقاله با محتوای کامل‌تر., Status = published, CreatedAt = 12/18/2026 21:16:06, Deleted = False }
+  • comment.created: Comment { Id = 1, ArticleId = 1, UserId = 3, Text = مقاله‌ی فوق‌العاده‌ای بود!, Status = pending, CreatedAt = 12/18/2026 21:16:06, Deleted = False }
+  • comment.created: Comment { Id = 2, ArticleId = 1, UserId = 3, Text = تبلیغ فروشگاه تقلبی ..., Status = pending, CreatedAt = 12/18/2026 21:16:06, Deleted = False }
+  • comment.moderated: Comment { Id = 1, ArticleId = 1, UserId = 3, Text = مقاله‌ی فوق‌العاده‌ای بود!, Status = approved, CreatedAt = 12/18/2026 21:16:06, Deleted = False }
+  • comment.moderated: Comment { Id = 2, ArticleId = 1, UserId = 3, Text = تبلیغ فروشگاه تقلبی ..., Status = rejected, CreatedAt = 12/18/2026 21:16:06, Deleted = False }
+  • like.added: Like { ArticleId = 1, UserId = 3, At = 12/18/2026 21:16:06 }
+  • like.removed: Like { ArticleId = 1, UserId = 3, At = 12/18/2026 21:16:06 }
+  • like.added: Like { ArticleId = 1, UserId = 3, At = 12/18/2026 21:16:06 }
+  • article.created: Article { Id = 3, AuthorId = 2, Title = مقاله‌ی آزمایشی برای حذف, Slug = مقاله-ی-آزمایشی-برای-حذف, Body = این مقاله برای نمایش soft-delete ساخته شد., Status = draft, CreatedAt = 12/18/2026 21:16:06, Deleted = False }
+  • article.deleted: Article { Id = 3, AuthorId = 2, Title = مقاله‌ی آزمایشی برای حذف, Slug = مقاله-ی-آزمایشی-برای-حذف, Body = این مقاله برای نمایش soft-delete ساخته شد., Status = draft, CreatedAt = 12/18/2026 21:16:06, Deleted = False }
+
+──────── سیستم‌های فعال minifw ────────
+  ✓ Routing#1                  — مسیریابی GET/POST/PUT/PATCH/DELETE + پارامتر مسیر
+  ✓ Request#3 / Response#4     — مدل پیام HTTP با کد وضعیت و بدنه
+  ✓ Middleware#5               — پایپ‌لاین Onion: AccessLog → RateLimiter → Auth → Router
+  ✓ Controller#6               — هندلر هر مسیر به‌صورت متد جدا
+  ✓ Container#7 / DI#8         — کانتینتر دستی با Bind/Singleton و تزریق وابستگی
+  ✓ Config#9 / Env#10          — بارگذاری تنظیمات از .env
+  ✓ Event#11-13                — EventBus با Observer و لاگ dispatch
+  ✓ Lifecycle#14               — جریان درخواست: middleware → router → handler → response
+  ✓ Exception#15               — HttpException → 401/403/404/422 و هندلر مرکزی
+  ✓ Auth#21-25 + Token#28      — ثبت‌نام/ورود/توکن شبیه‌سازی‌شده
+  ✓ Role#35 / Permission#36    — enum نقش + جدول اکشن→حداقل نقش
+  ✓ Policy#37                  — قاعده‌ی نویسنده‌ی خودش برای update/delete
+  ✓ RateLimiter#39             — سقف درخواست در ثانیه (429)
+  ✓ Article#57 / Slug#72       — مقاله با draft/publish + ساخت slug
+  ✓ Comment#60 / Like#61       — دیدگاه و لایک toggle
+  ✓ Moderation#66              — بازبینی دیدگاه فقط توسط admin
+  ✓ Repository#128             — IRepository<T> درون‌حافظه‌ای
+  ✓ Validation#134             — Validator با پیام فارسی → 422
+  ✓ Pagination#138             — صفحه‌بندی GET /articles?page=N
+  ✓ SoftDelete#147             — حذف نرم با پرچم Deleted
+  ✓ Queue#169 / Job#170        — صف کار و worker
+  ✓ Retry#174                  — تلاش مجدد job شکست‌خورده
+  ✓ Logger/Audit               — لاگ دسترسی + audit trail
+
+جمع‌بندی: 20 درخواست، 17 رویداد، 23 سیستم فعال.

@@ -1,0 +1,123 @@
+
+■■ GET /health
+   → 200
+   ← {"status":"ok","app":"MiniFW-PHP"}
+
+■■ POST /register
+   → 200
+   ← {"message":"ثبت‌نام موفق","user":{"id":3,"name":"کاربر تازه","email":"new@user.dev","role":"reader"}}
+
+■■ POST /login (editor)
+   → 200
+   ← {"token":"50c70153bce222242be8bfbc05a73bef4ec0e9d65ac46607","csrfToken":"9fab49aaa2c7866c","user":{"id":2,"name":"سارا نویسنده","email":"sara@mini.dev","role":"editor"}}
+
+■■ POST /categories
+   → 200
+   ← {"name":"برنامه‌نویسی","id":1,"createdAt":"2026-12-18T21:15:47+00:00","updatedAt":null}
+
+■■ POST /articles (editor → draft)
+   → 200
+   ← {"title":"آموزش PHP از صفر","slug":"آموزش-php-از-صفر","content":"PHP زبان وب است و فریم‌ورک‌ها با آن ساخته می‌شوند...","categoryId":1,"authorId":2,"status":"draft","views":0,"id":2,"createdAt":"2026-1
+
+■■ GET /articles/1 (draft → 404)
+   → 404
+   ← {"error":"مقاله یافت نشد"}
+
+■■ POST /articles/1/publish
+   → 403
+   ← {"error":"فقط نویسنده یا مدیر می‌تواند مقاله را منتشر کند"}
+
+■■ GET /articles/1 (published)
+   → 404
+   ← {"error":"مقاله یافت نشد"}
+
+■■ POST /articles/1/like
+   → 200
+   ← {"liked":true,"totalLikes":1}
+
+■■ POST /articles/1/comments
+   → 200
+   ← {"message":"دیدگاه ثبت شد و منتظر تأیید است","comment":{"articleId":1,"userId":2,"content":"مقاله فوق‌العاده‌ای بود، ممنون!","status":"pending","id":4,"createdAt":"2026-12-18T21:15:47+00:00","updatedA
+
+■■ GET /articles/1/comments (تأییدنشده → خالی)
+   → 200
+   ← {"data":[]}
+
+■■ GET /admin/comments/pending
+   → 200
+   ← {"data":[{"articleId":1,"userId":2,"content":"مقاله فوق‌العاده‌ای بود، ممنون!","status":"pending","id":4,"createdAt":"2026-12-18T21:15:47+00:00","updatedAt":null}]}
+
+■■ PATCH /comments/4/moderate
+   → 200
+   ← {"articleId":1,"userId":2,"content":"مقاله فوق‌العاده‌ای بود، ممنون!","status":"approved","id":4,"createdAt":"2026-12-18T21:15:47+00:00","updatedAt":"2026-12-18T21:15:47+00:00","moderatedBy":1}
+
+■■ GET /articles/1/comments (بعد تأیید)
+   → 200
+   ← {"data":[{"articleId":1,"userId":2,"content":"مقاله فوق‌العاده‌ای بود، ممنون!","status":"approved","id":4,"createdAt":"2026-12-18T21:15:47+00:00","updatedAt":"2026-12-18T21:15:47+00:00","moderatedBy":
+
+■■ GET /not-exists (404)
+   → 404
+   ← {"error":"مسیر «GET /not-exists» یافت نشد"}
+
+■■ POST /articles بدون ورود (401)
+   → 401
+   ← {"error":"برای این مسیر باید وارد شوید"}
+
+■■ POST /register با داده غلط (422)
+   → 422
+   ← {"error":"اعتبارسنجی داده ناموفق بود","errors":{"name":["«name» باید حداقل 3 کاراکتر باشد"],"email":["«email» فرمت ایمیل نامعتبر است"],"password":["«password» باید حداقل 8 کاراکتر باشد"]}}
+
+■■ PUT /articles/1 توسط reader (403)
+   → 422
+   ← {"error":"اعتبارسنجی داده ناموفق بود","errors":{"content":["«content» باید حداقل 10 کاراکتر باشد"]}}
+
+■■ GET /admin/dashboard (admin)
+   → 200
+   ← {"articles":0,"pendingComments":0,"users":4}
+
+■■ GET /admin/dashboard بدون ورود (401)
+   → 401
+   ← {"error":"برای این مسیر باید وارد شوید"}
+
+═══ لاگ اپلیکیشن (#225 Logger) ═══
+  [info] GET /health → 200 (0.02ms)
+  [info] POST /register → 200 (216.22ms)
+  [info] POST /login → 200 (208.10ms)
+  [info] POST /categories → 200 (0.06ms)
+  [info] 🔔 رویداد مقاله #2
+  [info] POST /articles → 200 (0.10ms)
+  [error] 404: مقاله یافت نشد
+  [error] 403: فقط نویسنده یا مدیر می‌تواند مقاله را منتشر کند
+  [error] 404: مقاله یافت نشد
+  [info] ❤️ لایک جدید مقاله #1
+  [info] POST /articles/1/like → 200 (0.02ms)
+  [info] 🔔 دیدگاه #4 در انتظار تأیید
+  [info] POST /articles/1/comments → 200 (0.01ms)
+  [info] GET /articles/1/comments → 200 (0.01ms)
+  [info] POST /login → 200 (208.41ms)
+  [info] GET /admin/comments/pending → 200 (0.04ms)
+  [info] PATCH /comments/4/moderate → 200 (0.02ms)
+  [info] GET /articles/1/comments → 200 (0.01ms)
+  [error] 404: مسیر «GET /not-exists» یافت نشد
+  [info] POST /articles → 401 (0.02ms)
+  [error] 422: اعتبارسنجی داده ناموفق بود
+  [info] POST /register → 200 (208.06ms)
+  [info] POST /login → 200 (207.93ms)
+  [error] 422: اعتبارسنجی داده ناموفق بود
+  [info] GET /admin/dashboard → 200 (0.04ms)
+  [info] GET /admin/dashboard → 401 (0.01ms)
+
+═══ تاریخچه‌ی رویدادها (Audit #238) ═══
+  • article.created @2026-12-18T21:15:47+00:00
+  • like.toggled @2026-12-18T21:15:47+00:00
+  • comment.created @2026-12-18T21:15:47+00:00
+
+═══ سیستم‌های فایل زمینه فعال در MiniFW-PHP ═══
+  Core: Routing#1 Request#3 Response#4 Middleware#5 Controller#6 Container#7 DI#8
+        Config#9 Env#10 Events#11 Dispatcher#12 Observer#13 Lifecycle#14 Exception#15 Provider#18 Autoloading#252
+  Data: Repository#128 Validation#134 Pagination#138 Filtering#141 Sorting#142 SoftDelete#147
+  Security: Auth#21 Login#23 Register#24 Logout#25 Token#28 Role#35 Permission#36 Policy#37 Gate#38
+            RateLimiter#39 CSRF#40 CORS#43 SecurityHeaders#44
+  CMS: Admin#54 Dashboard#55 Article#57 Category#58 Comment#60 Like#61 Moderation#66
+       Draft#69 Publish#70 Slug#72
+  Async: Queue#169 Job#170 Retry#174 FailedJobs#175 Priority#176

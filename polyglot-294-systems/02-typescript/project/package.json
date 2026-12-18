@@ -1,0 +1,9 @@
+{
+  "name": "minifw-ts",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node dist/main.js"
+  }
+}

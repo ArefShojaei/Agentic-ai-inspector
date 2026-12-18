@@ -1,0 +1,269 @@
+
+■■ GET /health
+   → 200
+   ← {
+ "status": "ok",
+ "app": "MiniFW",
+ "time": "2026-12-18T21:15:46.041Z"
+}
+
+■■ POST /register
+   → 200
+   ← {
+ "message": "ثبت‌نام موفق",
+ "user": {
+  "id": 3,
+  "name": "کاربر جدید",
+  "email": "new@user.dev",
+  "role": "reader"
+ }
+}
+
+■■ POST /login (editor)
+   → 200
+   ← {
+ "token": "25d8cad428704b401a80e7bb2dd864e2b0fa0f1d7a13fbb1",
+ "csrfToken": "20dc625aab185fc6",
+ "user": {
+  "id": 2,
+  "name": "سارا نویسنده",
+  "email": "sara@mini.dev",
+  "role": "editor"
+ }
+}
+
+■■ POST /categories
+   → 200
+   ← {
+ "id": 1,
+ "name": "برنامه‌نویسی",
+ "createdAt": "2026-12-18T21:15:46.043Z",
+ "updatedAt": null
+}
+
+■■ POST /articles (editor)
+   → 200
+   ← {
+ "id": 1,
+ "title": "آموزش JavaScript از صفر",
+ "slug": "آموزش-javascript-از-صفر",
+ "content": "JavaScript زبان وب است و ...",
+ "categoryId": 1,
+ "authorId": 2,
+ "status": "draft",
+ "views": 0,
+ "createdAt": "2026-12-18T21:15:46.043Z",
+ "updatedAt": null
+}
+
+■■ GET /articles/1 (هنوز draft!)
+   → 404
+   ← {
+ "error": "مقاله یافت نشد یا منتشر نشده"
+}
+
+■■ POST /articles/1/publish
+   → 200
+   ← {
+ "id": 1,
+ "title": "آموزش JavaScript از صفر",
+ "slug": "آموزش-javascript-از-صفر",
+ "content": "JavaScript زبان وب است و ...",
+ "categoryId": 1,
+ "authorId": 2,
+ "status": "published",
+ "views": 0,
+ "createdAt": "2026-12-18T21:15:46.043Z",
+ "updatedAt": "2026-12-18T21:15:46.044Z",
+ "publishedAt": "2026-12-18T21:15:46.044Z"
+}
+
+■■ GET /articles
+   → 200
+   ← {
+ "data": [
+  {
+   "id": 1,
+   "title": "آموزش JavaScript از صفر",
+   "slug": "آموزش-javascript-از-صفر",
+   "content": "JavaScript زبان وب است و ...",
+   "categoryId": 1,
+   "authorId": 2,
+   "status": "published",
+   "views": 0,
+   "createdAt": "2026-12-18T21:15:46.043Z",
+   "updatedAt": "2026-12-18T21:15:46.044Z",
+   "publishedAt": "2026-12-18T21:15:46.044Z"
+  }
+ ],
+ "meta": {
+  "total": 1,
+  "
+
+■■ GET /articles/1 (بازدید++)
+   → 200
+   ← {
+ "id": 1,
+ "title": "آموزش JavaScript از صفر",
+ "slug": "آموزش-javascript-از-صفر",
+ "content": "JavaScript زبان وب است و ...",
+ "categoryId": 1,
+ "authorId": 2,
+ "status": "published",
+ "views": 1,
+ "createdAt": "2026-12-18T21:15:46.043Z",
+ "updatedAt": "2026-12-18T21:15:46.044Z",
+ "publishedAt": "2026-12-18T21:15:46.044Z"
+}
+
+■■ POST /articles/1/like
+   → 200
+   ← {
+ "liked": true,
+ "totalLikes": 1
+}
+
+■■ POST /articles/1/comments
+   → 200
+   ← {
+ "message": "دیدگاه ثبت شد و منتظر تأیید است",
+ "comment": {
+  "id": 1,
+  "articleId": 1,
+  "userId": 2,
+  "content": "مقاله فوق‌العاده‌ای بود، ممنون!",
+  "status": "pending",
+  "createdAt": "2026-12-18T21:15:46.044Z",
+  "updatedAt": null
+ }
+}
+
+■■ GET /articles/1/comments (خالی تا تأیید)
+   → 200
+   ← {
+ "data": []
+}
+
+■■ GET /admin/comments/pending
+   → 200
+   ← {
+ "data": [
+  {
+   "id": 1,
+   "articleId": 1,
+   "userId": 2,
+   "content": "مقاله فوق‌العاده‌ای بود، ممنون!",
+   "status": "pending",
+   "createdAt": "2026-12-18T21:15:46.044Z",
+   "updatedAt": null
+  }
+ ]
+}
+
+■■ PATCH /comments/1/moderate
+   → 200
+   ← {
+ "id": 1,
+ "articleId": 1,
+ "userId": 2,
+ "content": "مقاله فوق‌العاده‌ای بود، ممنون!",
+ "status": "approved",
+ "createdAt": "2026-12-18T21:15:46.044Z",
+ "updatedAt": "2026-12-18T21:15:46.046Z",
+ "moderatedBy": 1
+}
+
+■■ GET /articles/1/comments (بعد تأیید)
+   → 200
+   ← {
+ "data": [
+  {
+   "id": 1,
+   "articleId": 1,
+   "userId": 2,
+   "content": "مقاله فوق‌العاده‌ای بود، ممنون!",
+   "status": "approved",
+   "createdAt": "2026-12-18T21:15:46.044Z",
+   "updatedAt": "2026-12-18T21:15:46.046Z",
+   "moderatedBy": 1
+  }
+ ]
+}
+
+■■ GET /not-exists (404)
+   → 404
+   ← {
+ "error": "مسیر «GET /not-exists» یافت نشد"
+}
+
+■■ POST /articles بدون ورود (401)
+   → 401
+   ← {
+ "error": "برای این مسیر باید وارد شوید"
+}
+
+■■ POST /register با داده غلط (422)
+   → 422
+   ← {
+ "error": "اعتبارسنجی ناموفق",
+ "errors": {
+  "name": [
+   "«name» باید حداقل 3 کاراکتر باشد"
+  ],
+  "email": [
+   "فرمت ایمیل «email» نامعتبر است"
+  ],
+  "password": [
+   "«password» باید حداقل 8 کاراکتر باشد"
+  ]
+ }
+}
+
+■■ GET /admin/dashboard با editor؟ (403 دیده نمی‌شود چون editor مجاز است)
+   → 200
+   ← {
+ "articles": 1,
+ "pendingComments": 0,
+ "users": 3
+}
+
+═══ لاگ‌های اپلیکیشن (#225 Logger) ═══
+  [info] GET /health → 200 (1ms)
+  [info] 📧 ایمیل خوش‌آمدگویی به new@user.dev (در پس‌زمینه)
+  [info] POST /register → 200 (0ms)
+  [info] POST /login → 200 (0ms)
+  [info] POST /categories → 200 (0ms)
+  [info] GET /categories → 200 (0ms)
+  [info] 🔔 رویداد مقاله: آموزش JavaScript از صفر
+  [info] POST /articles → 200 (0ms)
+  [info] GET /articles/1 → 200 (1ms)
+  [error] 404: مقاله یافت نشد یا منتشر نشده
+  [info] 🔔 رویداد مقاله: آموزش JavaScript از صفر
+  [info] POST /articles/1/publish → 200 (0ms)
+  [info] GET /articles → 200 (0ms)
+  [info] GET /articles/1 → 200 (0ms)
+  [info] POST /articles/1/like → 200 (0ms)
+  [info] 🔔 دیدگاه جدید #1 در انتظار تأیید
+  [info] POST /articles/1/comments → 200 (0ms)
+  [info] GET /articles/1/comments → 200 (1ms)
+  [info] POST /login → 200 (0ms)
+  [info] GET /admin/comments/pending → 200 (0ms)
+  [info] PATCH /comments/1/moderate → 200 (1ms)
+  [info] GET /articles/1/comments → 200 (0ms)
+  [error] 404: مسیر «GET /not-exists» یافت نشد
+  [info] POST /articles → 401 (0ms)
+  [info] POST /register → 200 (0ms)
+  [error] 422: اعتبارسنجی داده ناموفق بود
+  [info] GET /admin/dashboard → 200 (0ms)
+
+═══ سیستم‌های فایل زمینه که در MiniFW فعال شدند ═══
+  Routing #1 · Request #3 · Response #4 · Middleware #5 · Controller #6
+  Container #7 · DI #8 · Config #9 · Env #10 · Events #11 · Dispatcher #12 · Observer #13
+  Lifecycle #14 · Exception Handler #15 · Service Provider #18
+  Auth #21 · Login #23 · Register #24 · Logout #25 · Token #28
+  Rate Limiter #39 · CSRF #40 · CORS #43 · Security Headers #44
+  Admin Panel #54 · Dashboard #55 · Article #57 · Category #58
+  Comment #60 · Like #61 · Moderation #66 · Draft #69 · Publishing #70 · Slug #72
+  Validation #134 · Pagination #138 · Filtering #141 · Sorting #142
+  Repository #128 · Soft Delete #147 · Queue #169 · Job #170 · Retry #174
+  Event Notification #76 · Logger #225 · Health Check #232

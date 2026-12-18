@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "typeRoots": ["/home/z/my-project/toolchain/node_modules/@types"],
+    "types": ["node"],
+    "outDir": "dist",
+    "rootDir": "src",
+    "rewriteRelativeImportExtensions": true,
+    "noUnusedLocals": false,
+    "sourceMap": false
+  },
+  "include": ["src/**/*.ts"]
+}

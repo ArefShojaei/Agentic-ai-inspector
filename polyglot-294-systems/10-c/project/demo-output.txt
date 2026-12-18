@@ -1,0 +1,123 @@
+=== MiniFW (C) — دموی CMS ===
+
+--- Seed ---
+  [audit] user_registered id=1 email=sara@mini.dev role=author
+  [audit] user_registered id=2 email=admin@mini.dev role=admin
+
+--- 401/403/404/422: خطاهای استاندارد ---
+■ GET /articles → 200 (0.00ms)
+   ← {"data": [], "meta": {"total": 0, "page": 1, "per_page": 3}}
+■ GET /me → 401 (0.00ms)
+   ← {"error": "ابتدا وارد شوید"}
+■ POST /login → 401 (0.00ms)
+   ← {"error": "ایمیل یا رمز اشتباه است"}
+■ POST /login → 200 (0.00ms)
+   ← {"token": "441cc95bdbb11f80c9", "user": {"id": 1, "name": "سارا نویسنده", "role": "author"}}
+■ GET /me → 401 (0.00ms)
+   ← {"error": "ابتدا وارد شوید"}
+■ GET /admin/dashboard → 401 (0.00ms)
+   ← {"error": "ابتدا وارد شوید"}
+■ POST /register → 422 (0.00ms)
+   ← {"error": "ایمیل نامعتبر است"}
+
+--- Register/Login ---
+■ POST /register → 200 (0.00ms)
+   ← {"message": "ثبت‌نام موفق", "user": {"id": 3, "name": "مینا خواننده", "role": "reader"}}
+  (login سارا/امین/مینا انجام شد — tokenها ساخته شدند)
+
+--- Articles: create/policy/publish ---
+■ POST /articles  [tok:59e2a86ef944566904] → 200 (0.00ms)
+   ← {"id": 1, "slug": "-c", "status": "draft"}
+■ POST /articles  [tok:59e2a86ef944566904] → 200 (0.00ms)
+   ← {"id": 2, "slug": "pointer-c", "status": "draft"}
+■ POST /articles  [tok:56dcfe8fe1524c78ea] → 403 (0.00ms)
+   ← {"error": "نقش شما اجازه‌ی نوشتن ندارد"}
+■ POST /articles  [tok:59e2a86ef944566904] → 422 (0.00ms)
+   ← {"error": "عنوان مقاله الزامی است"}
+■ GET /articles/1 → 404 (0.00ms)
+   ← {"error": "مقاله هنوز منتشر نشده"}
+■ PUT /articles/1  [tok:59e2a86ef944566904] → 200 (0.00ms)
+   ← {"id": 1, "title": "آموزش C از صفر تا معماری", "status": "published"}
+■ PUT /articles/1  [tok:56dcfe8fe1524c78ea] → 403 (0.00ms)
+   ← {"error": "اجازه‌ی ویرایش این مقاله را ندارید"}
+■ GET /articles/1 → 200 (0.00ms)
+   ← {"id": 1, "title": "آموزش C از صفر تا معماری", "slug": "-c", "author_id": 1, "views": 1, "likes": 0}
+■ GET /articles → 200 (0.00ms)
+   ← {"data": [{"id": 1, "title": "آموزش C از صفر تا معماری", "views": 1}], "meta": {"total": 1, "page": 1, "per_page": 3}}
+
+--- Comments / Moderation / Like ---
+■ POST /articles/1/comments  [tok:56dcfe8fe1524c78ea] → 200 (0.00ms)
+   ← {"id": 1, "status": "pending"}
+■ POST /articles/1/comments  [tok:59e2a86ef944566904] → 422 (0.00ms)
+   ← {"error": "متن دیدگاه خیلی کوتاه است"}
+■ PATCH /comments/1/moderate  [tok:59e2a86ef944566904] → 403 (0.00ms)
+   ← {"error": "مدیریت دیدگاه فقط برای admin"}
+■ PATCH /comments/1/moderate  [tok:da86c7a57cb3ff586d] → 200 (0.00ms)
+   ← {"id": 1, "status": "approved"}
+■ POST /articles/1/like  [tok:56dcfe8fe1524c78ea] → 200 (0.00ms)
+   ← {"id": 1, "likes": 1}
+■ POST /articles/1/like → 401 (0.00ms)
+   ← {"error": "ابتدا وارد شوید"}
+■ PUT /articles/2  [tok:da86c7a57cb3ff586d] → 200 (0.00ms)
+   ← {"id": 2, "title": "Pointer در C عمیق", "status": "published"}
+
+--- Dashboard / SoftDelete / 404 ---
+■ GET /admin/dashboard  [tok:da86c7a57cb3ff586d] → 200 (0.00ms)
+   ← {"users": 3, "articles_published": 2, "articles_draft": 0, "comments_pending": 0, "views": 1, "likes": 1}
+■ DELETE /articles/2  [tok:56dcfe8fe1524c78ea] → 403 (0.00ms)
+   ← {"error": "حذف فقط توسط admin یا نویسنده"}
+■ DELETE /articles/2  [tok:da86c7a57cb3ff586d] → 200 (0.00ms)
+   ← {"deleted": true, "id": 2}
+■ GET /articles/2 → 404 (0.00ms)
+   ← {"error": "مقاله یافت نشد"}
+■ GET /articles/999 → 404 (0.00ms)
+   ← {"error": "مقاله یافت نشد"}
+■ GET /no-such-route → 404 (0.00ms)
+   ← {"error": "مسیر یافت نشد"}
+
+--- Queue worker (4 job) ---
+  job=1 name=notify_job payload=-c tries=2 done=yes
+  job=2 name=notify_job payload=pointer-c tries=2 done=yes
+  job=3 name=notify_job payload=-c tries=2 done=yes
+  job=4 name=notify_job payload=pointer-c tries=2 done=yes
+
+--- Audit log (29 رویداد) ---
+   1. login_failed email=sara@mini.dev
+   2. user_login id=1 token=441cc95bdbb11f80c9
+   3. validation_failed register email=bad: ایمیل نامعتبر است
+   4. user_registered id=3 email=mina@mini.dev role=reader
+   5. user_login id=1 token=59e2a86ef944566904
+   6. user_login id=2 token=da86c7a57cb3ff586d
+   7. user_login id=3 token=56dcfe8fe1524c78ea
+   8. article_created id=1 by user=1 slug=-c
+   9. event article.created payload=-c → [audit] ثبت شد
+  10. event article.created → [queue] job اضافه شد
+  11. article_created id=2 by user=1 slug=pointer-c
+  12. event article.created payload=pointer-c → [audit] ثبت شد
+  13. event article.created → [queue] job اضافه شد
+  14. validation_failed article: عنوان الزامی
+  15. article_published id=1
+  16. event article.published payload=-c → [audit] ثبت شد
+  17. event article.published → [queue] job اضافه شد
+  18. policy_denied user=3 edit article=1
+  19. comment_created id=1 on article=1 by user=3
+  20. event comment.created payload=چه درس خوبی بود! → [audit] ثبت شد
+  21. forbidden user=1 moderate comment=1
+  22. comment_moderated id=1 → approved by admin=2
+  23. article_liked id=1 by user=3
+  24. event article.liked payload=-c → [audit] ثبت شد
+  25. article_published id=2
+  26. event article.published payload=pointer-c → [audit] ثبت شد
+  27. event article.published → [queue] job اضافه شد
+  28. policy_denied user=3 delete article=2
+  29. article_soft_deleted id=2 by user=2
+
+--- سیستم‌های فعال (فایل زمینه) ---
+  Routing#1 Request#3 Response#4 Middleware#5 Controller#6 Container#7 DI#8
+  Event#11-13 Lifecycle#14 Audit Auth#21-25 Role#35 Permission#36 Policy#37
+  RateLimiter#39 Dashboard#55 Article#57 Comment#60 Like#61 Moderation#66
+  Slug#72 Notification#76 Repository#128 Validation#134 Pagination#138
+  SoftDelete#147 Queue#169 Job#170 Worker#171 Retry#174 Logger#225
+  درخواست‌های ثبت‌شده: 30 | مسیرها: 13 | jobها: 4 | رویدادهای audit: 29
+
+پایان دمو — حافظه آزاد شد.

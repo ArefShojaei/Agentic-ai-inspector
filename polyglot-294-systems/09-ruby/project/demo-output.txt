@@ -1,0 +1,71 @@
+
+■■ GET /health
+   → 200
+   ← {:status=>"ok"}
+
+■■ POST /login (editor)
+   → 200
+   ← {:token=>"1797628548-810318", :user=>{:id=>2, :name=>"سارا", :email=>"sara@mini.dev", :role=>:editor}}
+
+■■ POST /articles (draft)
+   → 200
+   ← {:title=>"آموزش Ruby", :content=>"Ruby برای شادی برنامه‌نویس...", :author_id=>2, :status=>"draft", :views=>0, 
+
+■■ GET /articles/1 (draft→404)
+   → 404
+   ← {:error=>"مقاله یافت نشد"}
+
+■■ POST /articles/1/publish
+   → 200
+   ← {:title=>"آموزش Ruby", :content=>"Ruby برای شادی برنامه‌نویس...", :author_id=>2, :status=>"published", :views=
+
+■■ GET /articles/1
+   → 200
+   ← {:title=>"آموزش Ruby", :content=>"Ruby برای شادی برنامه‌نویس...", :author_id=>2, :status=>"published", :views=
+
+■■ POST /articles/1/comments
+   → 200
+   ← {:message=>"دیدگاه ثبت شد (pending)", :comment=>{:article_id=>1, :user_id=>2, :content=>"عالی بود!", :status=>
+
+■■ GET /articles/1/comments (خالی)
+   → 200
+   ← {:data=>[]}
+
+■■ PATCH /comments/1/moderate (admin)
+   → 200
+   ← {:article_id=>1, :user_id=>2, :content=>"عالی بود!", :status=>"approved", :id=>1, :created_at=>"2026-12-18 21:
+
+■■ PATCH /comments/1/moderate (editor→ok مجوز دارد)
+   → 200
+   ← {:article_id=>1, :user_id=>2, :content=>"عالی بود!", :status=>"rejected", :id=>1, :created_at=>"2026-12-18 21:
+
+■■ POST /articles بدون توکن (401)
+   → 401
+   ← {:error=>"برای این مسیر باید وارد شوید"}
+
+■■ GET /none (404)
+   → 404
+   ← {:error=>"مسیر «GET /none» یافت نشد"}
+
+═══ لاگ (#225) ═══
+  📝 GET /health → 200
+  📝 POST /login → 200
+  🔔 رویداد مقاله #1
+  📝 POST /articles → 200
+  ⛔ 404: مقاله یافت نشد
+  🔔 رویداد مقاله #1
+  📝 POST /articles/1/publish → 200
+  📝 GET /articles/1 → 200
+  🔔 دیدگاه #1 در انتظار تأیید
+  📝 POST /articles/1/comments → 200
+  📝 GET /articles/1/comments → 200
+  📝 POST /login → 200
+  📝 PATCH /comments/1/moderate → 200
+  📝 PATCH /comments/1/moderate → 200
+  ⛔ 401: برای این مسیر باید وارد شوید
+  ⛔ 404: مسیر «GET /none» یافت نشد
+
+═══ رویدادها (audit #238) ═══
+  • article.created @21:15:48
+  • article.published @21:15:48
+  • comment.created @21:15:48

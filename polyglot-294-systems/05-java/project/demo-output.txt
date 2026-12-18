@@ -1,0 +1,166 @@
+=====================================================================
+  MiniFW (Java 21) — دموی مینی‌فریم‌ورک CMS با الگوهای فایل زمینه
+=====================================================================
+
+── صحنه ۱: ثبت‌نام و ورود ────────────────────────────────────────────
+[21:16:04.661] AUDIT user.registered — علی <ali@example.com> نقش=READER
+[21:16:04.664] AUDIT user.roleAssigned — علی → WRITER
+[21:16:04.664] INFO  event: «user.registered» payload={name=علی, email=ali@example.com}
+[21:16:04.665] INFO  queue: push «email.welcome» (اولویت=2)
+[21:16:04.672] INFO  http: POST /register → 201 (55ms)
+[21:16:04.674] AUDIT user.registered — مینا <mina@example.com> نقش=READER
+[21:16:04.674] INFO  event: «user.registered» payload={name=مینا, email=mina@example.com}
+[21:16:04.675] INFO  queue: push «email.welcome» (اولویت=2)
+[21:16:04.675] INFO  http: POST /register → 201 (0ms)
+[21:16:04.676] AUDIT user.registered — مدیر <admin@example.com> نقش=READER
+[21:16:04.676] AUDIT user.roleAssigned — مدیر → ADMIN
+[21:16:04.676] INFO  event: «user.registered» payload={name=مدیر, email=admin@example.com}
+[21:16:04.676] INFO  queue: push «email.welcome» (اولویت=2)
+[21:16:04.676] INFO  http: POST /register → 201 (0ms)
+[21:16:04.676] INFO  http: POST /register → 422 (0ms)
+[21:16:04.677] INFO  http: POST /register → 409 (0ms)
+[21:16:04.680] AUDIT user.login — علی وارد شد
+[21:16:04.680] INFO  http: POST /login → 200 (3ms)
+[21:16:04.681] INFO  http: POST /login → 401 (0ms)
+[21:16:04.681] AUDIT user.login — مدیر وارد شد
+[21:16:04.682] INFO  http: POST /login → 200 (0ms)
+[21:16:04.682] AUDIT user.login — مینا وارد شد
+[21:16:04.682] INFO  http: POST /login → 200 (0ms)
+
+── صحنه ۲: مقاله‌ها ─────────────────────────────────────────────────
+[21:16:04.687] AUDIT article.created — #1 «آموزش جاوا ۲۱!» نویسنده=علی
+[21:16:04.687] INFO  http: POST /articles → 201 (4ms)
+[21:16:04.687] INFO  http: POST /articles → 422 (0ms)
+[21:16:04.688] AUDIT article.created — #2 «مقاله‌ی دیگر» نویسنده=علی
+[21:16:04.688] INFO  http: POST /articles → 201 (0ms)
+[21:16:04.689] INFO  event: «article.published» payload={title=آموزش جاوا ۲۱!, id=1, author=علی}
+[21:16:04.689] AUDIT feed.updated — RSS برای «آموزش جاوا ۲۱!» بروزرسانی شد
+[21:16:04.689] INFO  queue: push «notify.subscribers» (اولویت=5)
+[21:16:04.691] AUDIT article.published — #1 «آموزش جاوا ۲۱!»
+[21:16:04.691] INFO  http: POST /articles/1/publish → 200 (2ms)
+[21:16:04.691] AUDIT user.login — مینا وارد شد
+[21:16:04.691] INFO  http: POST /login → 200 (0ms)
+[21:16:04.691] INFO  http: POST /articles → 401 (0ms)
+[21:16:04.691] INFO  http: PUT /articles/1 → 403 (0ms)
+[21:16:04.692] AUDIT article.updated — #1 → «آموزش جاوا ۲۱ — ویرایش‌شده» توسط علی
+[21:16:04.692] INFO  http: PUT /articles/1 → 200 (0ms)
+
+── صحنه ۳: دیدگاه، لایک و مدیریت ──────────────────────────────────
+[21:16:04.692] INFO  http: POST /articles/1/comments → 201 (0ms)
+[21:16:04.693] INFO  http: POST /articles/1/comments → 201 (0ms)
+[21:16:04.695] INFO  event: «article.liked» payload={id=1, by=مینا}
+[21:16:04.695] AUDIT like.received — مقاله #1 لایک شد توسط مینا
+[21:16:04.695] INFO  http: POST /articles/1/like → 201 (2ms)
+[21:16:04.695] INFO  http: POST /articles/1/like → 409 (0ms)
+[21:16:04.695] INFO  http: PATCH /comments/1/moderate → 403 (0ms)
+[21:16:04.696] AUDIT comment.moderated — #1 → APPROVED توسط مدیر
+[21:16:04.696] INFO  event: «comment.moderated» payload={status=APPROVED, id=1}
+[21:16:04.696] AUDIT moderation.log — وضعیت دیدگاه #1 = APPROVED
+[21:16:04.696] INFO  http: PATCH /comments/1/moderate → 200 (0ms)
+[21:16:04.696] AUDIT comment.moderated — #2 → REJECTED توسط مدیر
+[21:16:04.696] INFO  event: «comment.moderated» payload={status=REJECTED, id=2}
+[21:16:04.696] AUDIT moderation.log — وضعیت دیدگاه #2 = REJECTED
+[21:16:04.696] INFO  http: PATCH /comments/2/moderate → 200 (0ms)
+[21:16:04.696] INFO  http: PATCH /comments/1/moderate → 422 (0ms)
+
+── صحنه ۴: لیست، داشبورد، 404 و حذف نرم ──────────────────────────
+[21:16:04.702] INFO  http: GET /articles → 200 (5ms)
+[21:16:04.702] INFO  http: GET /articles?page=2 → 200 (0ms)
+[21:16:04.702] INFO  http: GET /admin/dashboard → 403 (0ms)
+[21:16:04.703] INFO  http: GET /admin/dashboard → 200 (0ms)
+[21:16:04.703] INFO  http: DELETE /articles/1 → 403 (0ms)
+[21:16:04.705] AUDIT article.softDeleted — #1 «آموزش جاوا ۲۱ — ویرایش‌شده» توسط علی
+[21:16:04.705] INFO  http: DELETE /articles/1 → 200 (1ms)
+[21:16:04.705] INFO  http: GET /articles → 200 (0ms)
+
+── صف کارها (Worker + Retry) ─────────────────────────────────────
+[21:16:04.705] INFO  queue: push «email.digest» (اولویت=8)
+[21:16:04.705] INFO  queue: done «email.welcome» → ali@example.com
+[21:16:04.705] INFO  queue: done «email.welcome» → mina@example.com
+[21:16:04.705] INFO  queue: done «email.welcome» → admin@example.com
+[21:16:04.710] INFO  queue: retry «notify.subscribers» (تلاش 2/2) — سرویس اطلاع‌رسانی موقتاً در دسترس نیست
+[21:16:04.710] INFO  queue: done «email.digest» → subscribers@site
+[21:16:04.710] INFO  queue: done «notify.subscribers» → subscribers@site
+  کارهای ناموفق: 0 مورد
+
+═══ گزارش درخواست‌ها ═════════════════════════════════════════════
+  متد     مسیر                                   وضعیت   زمان  
+  ------------------------------------------------------------
+  POST    /register                              201     63ms  
+  POST    /register                              201     1ms   
+  POST    /register                              201     1ms   
+  POST    /register                              422     0ms   
+  POST    /register                              409     0ms   
+  POST    /login                                 200     3ms   
+  POST    /login                                 401     0ms   
+  POST    /login                                 200     0ms   
+  POST    /login                                 200     0ms   
+  POST    /articles                              201     4ms   
+  POST    /articles                              422     0ms   
+  POST    /articles                              201     0ms   
+  POST    /articles/1/publish                    200     2ms   
+  POST    /login                                 200     0ms   
+  POST    /articles                              401     0ms   
+  PUT     /articles/1                            403     0ms   
+  PUT     /articles/1                            200     0ms   
+  POST    /articles/1/comments                   201     0ms   
+  POST    /articles/1/comments                   201     0ms   
+  POST    /articles/1/like                       201     2ms   
+  POST    /articles/1/like                       409     0ms   
+  PATCH   /comments/1/moderate                   403     0ms   
+  PATCH   /comments/1/moderate                   200     0ms   
+  PATCH   /comments/2/moderate                   200     0ms   
+  PATCH   /comments/1/moderate                   422     0ms   
+  GET     /articles                              200     5ms   
+  GET     /articles?page=2                       200     0ms   
+  GET     /admin/dashboard                       403     0ms   
+  GET     /admin/dashboard                       200     0ms   
+  GET     /nonexistent                           404     0ms   
+  DELETE  /articles/1                            403     0ms   
+  DELETE  /articles/1                            200     1ms   
+  GET     /articles                              200     0ms   
+
+═══ Audit Trail (#49) ════════════════════════════════════════════
+  • user.registered | علی <ali@example.com> نقش=READER
+  • user.roleAssigned | علی → WRITER
+  • user.registered | مینا <mina@example.com> نقش=READER
+  • user.registered | مدیر <admin@example.com> نقش=READER
+  • user.roleAssigned | مدیر → ADMIN
+  • user.login | علی وارد شد
+  • user.login | مدیر وارد شد
+  • user.login | مینا وارد شد
+  • article.created | #1 «آموزش جاوا ۲۱!» نویسنده=علی
+  • article.created | #2 «مقاله‌ی دیگر» نویسنده=علی
+  • feed.updated | RSS برای «آموزش جاوا ۲۱!» بروزرسانی شد
+  • article.published | #1 «آموزش جاوا ۲۱!»
+  • user.login | مینا وارد شد
+  • article.updated | #1 → «آموزش جاوا ۲۱ — ویرایش‌شده» توسط علی
+  • like.received | مقاله #1 لایک شد توسط مینا
+  • comment.moderated | #1 → APPROVED توسط مدیر
+  • moderation.log | وضعیت دیدگاه #1 = APPROVED
+  • comment.moderated | #2 → REJECTED توسط مدیر
+  • moderation.log | وضعیت دیدگاه #2 = REJECTED
+  • article.softDeleted | #1 «آموزش جاوا ۲۱ — ویرایش‌شده» توسط علی
+
+═══ سیستم‌های فعال (فایل زمینه) ══════════════════════════════════
+  ✓ Routing#1 (Router + params)
+  ✓ Request#3 / Response#4
+  ✓ Middleware#5 (Logger + RateLimiter)
+  ✓ Controller#6
+  ✓ Container#7 + DI#8
+  ✓ Config#9 + Env#10 (env.txt)
+  ✓ Event#11 / Dispatcher#12 / Observer#13
+  ✓ Lifecycle#14
+  ✓ Exception Handler#15
+  ✓ Auth#21-25 + Token#28
+  ✓ Role#35 + Permission#36 + Policy#37 + Gate#38
+  ✓ RateLimiter#39
+  ✓ Audit Trail#49
+  ✓ CMS#56 + Article#57
+  ✓ Comment#60 + Like#61
+  ✓ Moderation#66 + Draft#69 + Publish#70
+  ✓ Slug#72
+  ✓ Repository#128 + Pagination#138 + SoftDelete#147
+  ✓ Queue#169 + Job#170 + Worker#171 + Retry#174 + FailedJob#175
+  سرویس‌های Container: 7 + 3 Repository
+=====================================================================

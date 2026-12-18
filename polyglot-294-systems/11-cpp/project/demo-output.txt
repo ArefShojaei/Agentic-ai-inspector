@@ -1,0 +1,247 @@
+[LOG] کنترلر فعال شد: AuthController
+[LOG] کنترلر فعال شد: ArticleController
+╔════════════════════════════════════════════════════════╗
+║        minifw — دموی مینی‌فریم‌ورک C++17                 ║
+╚════════════════════════════════════════════════════════╝
+
+[LOG] → POST /register
+[LOG] ← 201 (POST /register)
+-- ثبت‌نام نویسنده --
+>> POST /register
+201: کاربر «sara» با نقش writer ساخته شد
+[LOG] → POST /register
+[LOG] ← 201 (POST /register)
+-- ثبت‌نام مدیر --
+>> POST /register
+201: کاربر «reza» با نقش admin ساخته شد
+[LOG] → POST /register
+-- ثبت‌نام تکراری → 409 --
+>> POST /register
+409: نام کاربری قبلاً ثبت شده: sara
+[LOG] → POST /login
+[LOG] ← 200 (POST /login)
+-- ورود نویسنده --
+>> POST /login
+200: توکن نشست: sess-1
+[LOG] → POST /login
+[LOG] ← 200 (POST /login)
+-- ورود مدیر --
+>> POST /login
+200: توکن نشست: sess-2
+[LOG] → POST /login
+-- ورود با رمز غلط → 401 --
+>> POST /login
+401: نام کاربری یا رمز عبور اشتباه است
+[LOG] → POST /articles
+-- عنوان/متن کوتاه → 422 --
+>> POST /articles
+422: [title] حداقل 3 کاراکتر
+[LOG] → POST /articles
+[LOG] رویداد article.created → صف: notify:new-article (mastering-cpp-17)
+[LOG] ← 201 (POST /articles)
+-- ساخت مقاله ۱ (sara) --
+>> POST /articles
+201: مقاله «Mastering Cpp 17» با slug «mastering-cpp-17» ساخته شد (id=1)
+[LOG] → POST /articles
+[LOG] رویداد article.created → صف: notify:new-article (building-mini-frameworks)
+[LOG] ← 201 (POST /articles)
+-- ساخت مقاله ۲ (sara) --
+>> POST /articles
+201: مقاله «Building Mini Frameworks» با slug «building-mini-frameworks» ساخته شد (id=2)
+[LOG] → POST /articles
+[LOG] رویداد article.created → صف: notify:new-article (smart-pointers-in-depth)
+[LOG] ← 201 (POST /articles)
+-- ساخت مقاله ۳ (sara) --
+>> POST /articles
+201: مقاله «Smart Pointers in Depth» با slug «smart-pointers-in-depth» ساخته شد (id=3)
+[LOG] → POST /articles
+[LOG] رویداد article.created → صف: notify:new-article (raii-patterns)
+[LOG] ← 201 (POST /articles)
+-- ساخت مقاله ۴ (sara) --
+>> POST /articles
+201: مقاله «RAII Patterns» با slug «raii-patterns» ساخته شد (id=4)
+[LOG] → GET /articles
+[LOG] ← 200 (GET /articles)
+-- لیست همه مقالات (صفحه ۱) --
+>> GET /articles
+200: مقالات (صفحه 1 از 2):
+  - #1 «Mastering Cpp 17» (نویسنده: sara، پسند: 0)
+  - #2 «Building Mini Frameworks» (نویسنده: sara، پسند: 0)
+  - #3 «Smart Pointers in Depth» (نویسنده: sara، پسند: 0)
+
+[LOG] → GET /articles
+[LOG] ← 200 (GET /articles)
+-- صفحه ۲ — همه --
+>> GET /articles
+200: مقالات (صفحه 2 از 2):
+  - #4 «RAII Patterns» (نویسنده: sara، پسند: 0)
+
+[LOG] → PUT /articles/1
+[LOG] ← 200 (PUT /articles/1)
+-- ویرایش مقاله خودش (sara) → 200 --
+>> PUT /articles/1
+200: مقاله 1 به‌روزرسانی شد
+[LOG] → PUT /articles/2
+[LOG] ← 401 (PUT /articles/2)
+-- توکن نامعتبر → 401 --
+>> PUT /articles/2
+401: توکن نامعتبر یا منقضی است
+[LOG] → POST /articles/1/comments
+[LOG] رویداد comment.created → کار بررسی خودکار نظر #1
+[LOG] ← 201 (POST /articles/1/comments)
+-- ثبت نظر ۱ --
+>> POST /articles/1/comments
+201: نظر #1 ثبت شد (در انتظار تایید مدیر)
+[LOG] → POST /articles/1/comments
+[LOG] رویداد comment.created → کار بررسی خودکار نظر #2
+[LOG] ← 201 (POST /articles/1/comments)
+-- ثبت نظر ۲ --
+>> POST /articles/1/comments
+201: نظر #2 ثبت شد (در انتظار تایید مدیر)
+[LOG] → POST /articles/999/comments
+-- نظر روی مقاله ناموجود → 404 --
+>> POST /articles/999/comments
+404: مقاله پیدا نشد: id=999
+[LOG] → PATCH /comments/1/moderate
+-- تایید نظر توسط نویسنده → 403 --
+>> PATCH /comments/1/moderate
+403: فقط مدیر می‌تواند نظر را تایید/رد کند
+[LOG] → PATCH /comments/1/moderate
+[LOG] ← 200 (PATCH /comments/1/moderate)
+-- تایید نظر توسط مدیر → 200 --
+>> PATCH /comments/1/moderate
+200: نظر 1 تایید شد
+[LOG] → PATCH /comments/2/moderate
+[LOG] ← 200 (PATCH /comments/2/moderate)
+-- رد نظر توسط مدیر → 200 --
+>> PATCH /comments/2/moderate
+200: نظر 2 رد شد
+[LOG] → POST /articles/1/like
+-- پسند بدون لاگین → 401 --
+>> POST /articles/1/like
+401: 401: برای پسندیدن باید وارد شوید
+[LOG] → POST /articles/1/like
+[LOG] ← 200 (POST /articles/1/like)
+-- پسند مقاله ۱ --
+>> POST /articles/1/like
+200: مقاله 1 پسندیده شد
+[LOG] → POST /articles/2/like
+[LOG] ← 200 (POST /articles/2/like)
+-- پسند مقاله ۲ --
+>> POST /articles/2/like
+200: مقاله 2 پسندیده شد
+[LOG] → GET /admin/dashboard
+-- داشبورد توسط نویسنده → 403 --
+>> GET /admin/dashboard
+403: داشبورد مدیریت فقط برای مدیر مجاز است
+[LOG] → GET /admin/dashboard
+[LOG] ← 200 (GET /admin/dashboard)
+-- داشبورد توسط مدیر → 200 --
+>> GET /admin/dashboard
+200: داشبورد مدیریت
+  - مقالات: 4
+  - منتشرشده: 1
+  - نظرات: 2 (در انتظار تایید: 0)
+  - کل پسندها: 2
+
+[LOG] → DELETE /articles/3
+[LOG] ← 200 (DELETE /articles/3)
+-- حذف توسط مدیر → 200 --
+>> DELETE /articles/3
+200: مقاله 3 حذف (نرم) شد
+[LOG] → DELETE /articles/999
+-- حذف مقاله ناموجود → 404 --
+>> DELETE /articles/999
+404: مقاله پیدا نشد: id=999
+[LOG] → GET /no/such/route
+[LOG] ← 404 (GET /no/such/route)
+-- مسیر ناشناخته → 404 --
+>> GET /no/such/route
+404: مسیر پیدا نشد: GET /no/such/route
+[LOG] → POST /login
+>> تست نرخ 1 → 401
+[LOG] → POST /login
+>> تست نرخ 2 → 401
+[LOG] → POST /login
+[LOG] ← 429 (POST /login)
+>> تست نرخ 3 → 429 (محافظت brute-force فعال شد)
+[LOG] → POST /login
+[LOG] ← 429 (POST /login)
+>> تست نرخ 4 → 429 (محافظت brute-force فعال شد)
+[LOG] → POST /login
+[LOG] ← 429 (POST /login)
+>> تست نرخ 5 → 429 (محافظت brute-force فعال شد)
+[LOG] → POST /login
+[LOG] ← 429 (POST /login)
+>> تست نرخ 6 → 429 (محافظت brute-force فعال شد)
+
+== پردازش صف (job ها با retry) ==
+صف پردازش شد (job «email:welcome» در تلاش سوم موفق شد).
+
+== جدول لاگ درخواست‌ها ==
+┌───────┬────────────────────────────────────┬──────┬────────┐
+│ متد   │ مسیر                                │ کد   │ زمان   │
+├───────┼────────────────────────────────────┼──────┼────────┤
+│ POST  │ /register                           │ 201  │ 0ms   │
+│ POST  │ /register                           │ 201  │ 0ms   │
+│ POST  │ /register                           │ 409  │ 0ms   │
+│ POST  │ /login                              │ 200  │ 0ms   │
+│ POST  │ /login                              │ 200  │ 0ms   │
+│ POST  │ /login                              │ 401  │ 0ms   │
+│ POST  │ /articles                           │ 422  │ 0ms   │
+│ POST  │ /articles                           │ 201  │ 0ms   │
+│ POST  │ /articles                           │ 201  │ 0ms   │
+│ POST  │ /articles                           │ 201  │ 0ms   │
+│ POST  │ /articles                           │ 201  │ 0ms   │
+│ GET   │ /articles                           │ 200  │ 0ms   │
+│ GET   │ /articles                           │ 200  │ 0ms   │
+│ PUT   │ /articles/1                         │ 200  │ 0ms   │
+│ PUT   │ /articles/2                         │ 401  │ 0ms   │
+│ POST  │ /articles/1/comments                │ 201  │ 0ms   │
+│ POST  │ /articles/1/comments                │ 201  │ 0ms   │
+│ POST  │ /articles/999/comments              │ 404  │ 0ms   │
+│ PATCH │ /comments/1/moderate                │ 403  │ 0ms   │
+│ PATCH │ /comments/1/moderate                │ 200  │ 0ms   │
+│ PATCH │ /comments/2/moderate                │ 200  │ 0ms   │
+│ POST  │ /articles/1/like                    │ 401  │ 0ms   │
+│ POST  │ /articles/1/like                    │ 200  │ 0ms   │
+│ POST  │ /articles/2/like                    │ 200  │ 0ms   │
+│ GET   │ /admin/dashboard                    │ 403  │ 0ms   │
+│ GET   │ /admin/dashboard                    │ 200  │ 0ms   │
+│ DELETE│ /articles/3                         │ 200  │ 0ms   │
+│ DELETE│ /articles/999                       │ 404  │ 0ms   │
+│ GET   │ /no/such/route                      │ 404  │ 0ms   │
+│ POST  │ /login (rate-test 1)                │ 401  │ 0ms   │
+│ POST  │ /login (rate-test 2)                │ 401  │ 0ms   │
+│ POST  │ /login (rate-test 3)                │ 429  │ 0ms   │
+│ POST  │ /login (rate-test 4)                │ 429  │ 0ms   │
+│ POST  │ /login (rate-test 5)                │ 429  │ 0ms   │
+│ POST  │ /login (rate-test 6)                │ 429  │ 0ms   │
+└───────┴────────────────────────────────────┴──────┴────────┘
+
+== رویدادهای امنیتی (audit trail) ==
+  • ثبت‌نام کاربر: sara (writer)
+  • ثبت‌نام کاربر: reza (admin)
+  • ورود موفق: sara
+  • ورود موفق: reza
+  • ایجاد مقاله «Mastering Cpp 17» توسط sara
+  • ایجاد مقاله «Building Mini Frameworks» توسط sara
+  • ایجاد مقاله «Smart Pointers in Depth» توسط sara
+  • ایجاد مقاله «RAII Patterns» توسط sara
+  • به‌روزرسانی مقاله id=1 توسط sara
+  • توکن نامعتبر در /articles/2
+  • ثبت نظر روی مقاله 1 توسط sara
+  • ثبت نظر روی مقاله 1 توسط sara
+  • تایید نظر id=1 توسط reza
+  • رد نظر id=2 توسط reza
+  • حذف (نرم) مقاله id=3 توسط reza
+
+== سیستم‌های فعال در minifw ==
+  Routing#1 · Request#3 · Response#4 · Middleware#5 · Controller#6
+  Container#7 · DI#8 · Event#11-13 · Exception#15 · Audit#17-18
+  Auth#21-25 · Role#35 · Permission#36 · Policy#37 · RateLimiter#39
+  Slug#72 · Article#57 · Comment#60 · Like#61 · Moderation#66
+  Validation#134 · Repository#128 · Pagination#138 · SoftDelete#147
+  Queue#169 · Job#170 · Retry#174 · Logger
+
+پایان دمو — minifw (C++17, فقط stdlib)
