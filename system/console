@@ -1,0 +1,163 @@
+<?php
+
+/**
+ * رابط خط فرمان (Console / CLI System)
+ * ------------------------------------------
+ * مدیریت برنامه از ترمینال — همان ایده‌ی artisan لاراول.
+ *
+ * دستورات:
+ *   php console migrate             → اجرای migrationهای در انتظار
+ *   php console migrate:rollback    → بازگشت آخرین batch
+ *   php console migrate:status      → وضعیت migrationها
+ *   php console db:seed             → داده‌ی اولیه
+ *   php console queue:work          → اجرای worker صف
+ *   php console schedule:run        → اجرای تسک‌های زمان‌بندی رسیده
+ *   php console schedule:list       → لیست تسک‌ها
+ *   php console demo                → اجرای دموی کامل پروژه
+ *
+ * چرا CLI مهم است؟
+ *   deploy واقعی = چند دستور ترمینال است؛
+ *   هر ابزاری که روی سرور اجرا می‌شود (worker، cron) از همین‌جا می‌گذرد.
+ */
+
+declare(strict_types=1);
+
+use App\Core\Application;
+use App\Database\Seeder;
+
+require __DIR__ . '/bootstrap.php';
+
+$app = Application::create(__DIR__);
+$app->registerProviders([\App\Providers\AppServiceProvider::class]);
+
+/** @var \App\Utils\Logger\Logger $logger */
+$logger = $app->get('logger');
+
+$command = $argv[1] ?? 'help';
+
+switch ($command) {
+    case 'migrate': {
+        /** @var \App\Database\Migrator $migrator */
+        $migrator = $app->get(\App\Database\Migrator::class);
+        $ran = $migrator->migrate();
+        echo $ran === []
+            ? "Nothing to migrate.\n"
+            : "Migrated:\n - " . implode("\n - ", $ran) . "\n";
+        break;
+    }
+
+    case 'migrate:rollback': {
+        /** @var \App\Database\Migrator $migrator */
+        $migrator = $app->get(\App\Database\Migrator::class);
+        $rolledBack = $migrator->rollback();
+        echo $rolledBack === []
+            ? "Nothing to roll back.\n"
+            : "Rolled back:\n - " . implode("\n - ", $rolledBack) . "\n";
+        break;
+    }
+
+    case 'migrate:status': {
+        /** @var \App\Database\Migrator $migrator */
+        $migrator = $app->get(\App\Database\Migrator::class);
+        foreach ($migrator->status() as $row) {
+            printf(" [%s] %s\n", $row['ran'] ? '✔' : '…', $row['migration']);
+        }
+        break;
+    }
+
+    case 'db:seed': {
+        $seeder = new Seeder($app->get('db'));
+        $created = $seeder->run();
+        echo "Seeded: " . json_encode($created, JSON_UNESCAPED_UNICODE) . "\n";
+        break;
+    }
+
+    case 'queue:work': {
+        /** @var \App\Queue\QueueWorker $worker */
+        $worker = $app->get(\App\Queue\QueueWorker::class);
+        echo "Worker started (one pass over queue).\n";
+        $stats = ['executed' => 0, 'retrying' => 0, 'failed' => 0, 'empty' => 0];
+        while (true) {
+            $result = $worker->runNext();
+            $stats[$result]++;
+            if ($result === 'empty') {
+                break;
+            }
+        }
+        echo "Worker finished: " . json_encode($stats, JSON_UNESCAPED_UNICODE) . "\n";
+        break;
+    }
+
+    case 'schedule:run': {
+        /** @var \App\Queue\Scheduler $scheduler */
+        $scheduler = $app->get(\App\Queue\Scheduler::class);
+        requireEvents($app, $scheduler);
+        $ran = $scheduler->runDue();
+        echo $ran === []
+            ? "No due tasks.\n"
+            : "Ran:\n - " . implode("\n - ", $ran) . "\n";
+        break;
+    }
+
+    case 'schedule:list': {
+        /** @var \App\Queue\Scheduler $scheduler */
+        $scheduler = $app->get(\App\Queue\Scheduler::class);
+        requireEvents($app, $scheduler);
+        foreach ($scheduler->tasks() as $task) {
+            printf(" %-12s %s\n", $task['expression'], $task['description']);
+        }
+        break;
+    }
+
+    case 'demo': {
+        require __DIR__ . '/demo/showcase.php';
+        break;
+    }
+
+    default: {
+        echo <<<HELP
+        PHP System Library — Console
+
+        Usage: php console <command>
+
+        Commands:
+          migrate             Run pending migrations
+          migrate:rollback    Roll back the last migration batch
+          migrate:status      Show migration status
+          db:seed             Seed the database with sample data
+          queue:work          Process all pending queue jobs once
+          schedule:run        Run due scheduled tasks
+          schedule:list       List scheduled tasks
+          demo                Run the full showcase demo
+
+        HELP;
+    }
+}
+
+/**
+ * ثبت تسک‌های زمان‌بندی (نمونه‌ی واقعی از cronهای برنامه).
+ * این تسک‌ها در production بدون تغییر کار می‌کنند.
+ */
+function requireEvents(Application $app, \App\Queue\Scheduler $scheduler): void
+{
+    /** @var \App\Queue\DatabaseQueue $queue */
+    $queue = $app->get('queue');
+
+    // هر شب ۲ بامداد: پاک‌سازی اعلان‌های قدیمی‌تر از ۳۰ روز
+    $scheduler->daily('02:00', function () use ($app): void {
+        $app->get('db')->execute(
+            "DELETE FROM notifications WHERE read_at IS NOT NULL AND read_at < datetime('now', '-30 days')"
+        );
+    }, 'پاک‌سازی اعلان‌های خوانده‌شده‌ی قدیمی');
+
+    // هر ۵ دقیقه: گزارش سلامت صف
+    $scheduler->everyMinutes(5, function () use ($app): void {
+        $count = (int) $app->get('db')->selectOne('SELECT COUNT(*) AS c FROM jobs')['c'] ?? 0;
+        $app->get('logger')->info('Queue health check', ['pending_jobs' => $count]);
+    }, 'گزارش سلامت صف');
+
+    // هر ساعت: sync محصولات با سیستم موجودی خارجی (نمونه)
+    $scheduler->hourly(function (): void {
+        // ExternalSyncJob::dispatch() — در پروژه‌ی واقعی
+    }, 'همگام‌سازی موجودی');
+}

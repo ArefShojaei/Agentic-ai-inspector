@@ -1,0 +1,42 @@
+<?php
+
+/**
+ * صف کارها (Queue System) + زمان‌بند (Scheduler)
+ * ----------------------------------------------------
+ * چرا صف؟
+ *   کاربر ثبت‌نام می‌کند → باید ۳ ایمیل ارسال شود (خوش‌آمد + تأیید + خبرنامه)
+ *   اگر همان‌جا ارسال کنیم، کاربر ۵ ثانیه منتظر می‌ماند!
+ *   راه‌حل: کار «سنگین/کند/غیرحیاتی» را در صف بگذار و فوری جواب بده.
+ *
+ * جریان:
+ *   dispatch(SendWelcomeEmailJob) → جدول jobs (status=pending)
+ *   Worker (پروسه/cron جدا) → برداشتن → اجرا → موفق: done / ناموفق: retry
+ *
+ * Retry با Backoff:
+ *   شکست ۱ → ۱۰ ثانیه بعد، شکست ۲ → ۳۰ ثانیه، شکست ۳ → ۹۰ ثانیه
+ *   بعد از maxAttempts → جدول failed_jobs برای بررسی دستی
+ *
+ * Scheduler:
+ *   «هر شب ۳ بامداد گزارش بگیر» — بدون cron line های متعدد،
+ *   فقط یک cron خالص: * * * * * php console schedule:run
+ */
+
+declare(strict_types=1);
+
+namespace App\Queue;
+
+use App\Database\Connection;
+use App\Utils\Logger\Logger;
+use DateTime;
+
+/** نمونه‌ی ذخیره‌شده در صف (DTO) */
+final class QueuedJob
+{
+    public function __construct(
+        public readonly int $id,
+        public readonly string $jobClass,
+        public readonly array $payload,
+        public readonly int $attempts,
+    ) {
+    }
+}

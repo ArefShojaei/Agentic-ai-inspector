@@ -1,0 +1,19 @@
+{
+    "name": "php-backend-system-library",
+    "description": "PHP Backend System Library - Pure PHP reusable backend systems (Educational)",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "authors": [
+        {
+            "name": "PHP System Library"
+        }
+    ]
+}
