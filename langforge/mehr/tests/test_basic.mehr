@@ -1,0 +1,108 @@
+# تست سریع زبان مهر — همه مفاهیم اصلی
+var a = 10
+var b = 3
+print(a + b)
+print(a / b)
+print(a % b)
+print(a * (b + 2))
+
+var name = "Mehr"
+print("Hello, " + name)
+print(name.upper())
+print(name.lower())
+
+var list1 = [1, 2, 3, 4, 5]
+print(len(list1))
+print(list1[0])
+print(list1[2])
+list1[0] = 100
+print(list1)
+push(list1, 6)
+print(list1)
+
+var dict1 = { "name": "Ali", "age": 30 }
+print(dict1["name"])
+print(dict1["age"])
+dict1["age"] = 31
+print(dict1["age"])
+
+if (a > 5) {
+    print("big")
+} else {
+    print("small")
+}
+
+var i = 0
+while (i < 3) {
+    print(i)
+    i = i + 1
+}
+
+for (x in list1) {
+    print(x)
+}
+
+fun add(x, y) {
+    return x + y
+}
+print(add(2, 3))
+
+fun factorial(n) {
+    if (n <= 1) {
+        return 1
+    }
+    return n * factorial(n - 1)
+}
+print(factorial(6))
+
+fun make_counter() {
+    var count = 0
+    fun increment() {
+        count = count + 1
+        return count
+    }
+    return increment
+}
+var counter = make_counter()
+print(counter())
+print(counter())
+print(counter())
+
+print(1 == 1)
+print(1 != 2)
+print(2 < 3 && 3 < 4)
+print(true || false)
+print(!false)
+
+var s = "  hello  "
+print(s.trim())
+print("a,b,c".split(","))
+print("hello".contains("ell"))
+print("hello".reverse())
+print([1,2,3].slice(0, 2))
+print(min(3, 1, 2))
+print(max(3, 1, 2))
+print(abs(-5))
+print(sqrt(16.0))
+print(pow(2, 10))
+print(int("42"))
+print(str(123) + "!")
+
+var empty = []
+if (empty) {
+    print("nonempty")
+} else {
+    print("empty-list is falsy")
+}
+
+var count2 = 0
+for (x in [1, 2, 3, 4, 5]) {
+    if (x == 3) {
+        continue
+    }
+    if (x == 5) {
+        break
+    }
+    count2 = count2 + 1
+}
+print(count2)

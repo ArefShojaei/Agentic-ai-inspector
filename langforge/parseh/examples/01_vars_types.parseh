@@ -1,0 +1,22 @@
+// مثال ۱ — متغیرها و انواع داده
+// پارسه زبانی کامپایلری است: کد شما به بایت‌کد تبدیل و روی ماشین مجازی اجرا می‌شود
+
+var age = 25;              // عدد صحیح (Long)
+var price = 19.99;         // عدد اعشاری (Double)
+var name = "Parseh";      // رشته
+var is_ready = true;       // منطقی
+var nothing = null;        // تهی
+
+print(age);
+print(price);
+print(name);
+print(is_ready);
+print(nothing);
+
+// رشته + رشته = تلفیق
+print("سلام، " + name + "!");
+
+// عدد صحیح / عدد صحیح = تقسیم صحیح (مثل Java)
+print(7 / 2);              // 3
+print(7 % 2);              // 1
+print(7.0 / 2.0);          // 3.5 (اعشاری)

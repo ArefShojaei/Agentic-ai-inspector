@@ -1,0 +1,43 @@
+# مثال ۲ — شرط‌ها و حلقه‌ها
+var score = 85
+
+if (score >= 90) {
+    print("عالی")
+} else if (score >= 80) {
+    print("خوب")
+} else if (score >= 70) {
+    print("قابل قبول")
+} else {
+    print("نیاز به تلاش")
+}
+
+# عملگرهای منطقی: && (و)  || (یا)  ! (نقیض)
+var is_raining = false
+var has_umbrella = true
+
+if (!is_raining || has_umbrella) {
+    print("می‌توانی بیرون بروی")
+}
+
+# حلقه while
+var i = 1
+while (i <= 5) {
+    print("while: " + str(i))
+    i = i + 1
+}
+
+# حلقه for روی لیست
+for (item in [10, 20, 30]) {
+    print("for: " + str(item))
+}
+
+# break و continue
+for (n in range(1, 10)) {
+    if (n % 2 == 0) {
+        continue        # از فرد‌ها رد شو
+    }
+    if (n > 7) {
+        break            # توقف کامل
+    }
+    print("فرد: " + str(n))
+}

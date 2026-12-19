@@ -1,0 +1,50 @@
+// مثال ۳ — توابع و بازگشتی
+// در پارسه هر تابع به یک بلوک بایت‌کد مستقل کامپایل می‌شود؛
+// فراخوانی = ساخت فریم جدید روی پشتهٔ فراخوانی VM
+
+fun add(a, b) {
+    return a + b;
+}
+
+fun square(x) {
+    return x * x;
+}
+
+fun greet(name, punct) {
+    return "سلام " + name + punct;
+}
+
+print(add(3, 4));                  // 7
+print(square(9));                  // 81
+print(greet("دنیا", "!"));         // سلام دنیا!
+
+// بازگشتی: فاکتوریل
+fun factorial(n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+print(factorial(12));               // 479001600
+
+// فیبوناچی بازگشتی
+fun fib(n) {
+    if (n < 2) {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+print(fib(25));                    // 75025
+
+// فراخوانی قبل از تعریف (two-pass compiler)
+print(multiply(6, 7));             // 42
+
+fun multiply(a, b) {
+    return a * b;
+}
+
+// تابع بدون return → null برمی‌گرداند
+fun nothing() {
+    var x = 1;
+}
+print(nothing());                  // null

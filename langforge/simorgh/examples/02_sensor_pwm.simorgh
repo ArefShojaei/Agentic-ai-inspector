@@ -1,0 +1,24 @@
+// برنامه ۲ — خواندن سنسور آنالوگ با LED PWM
+// خواندن نور/دماسنج از A0 و تنظیم روشنایی LED
+
+setup {
+    pin_mode(A0, INPUT);        // پین آنالوگ A0 ورودی
+    pin_mode(9, OUTPUT);        // پین 9 PWM خروجی (روی آردوینو ~ پین)
+    print("sensor reader آماده است");
+}
+
+loop {
+    var raw = analog_read(A0);   // 0..1023
+    var voltage = raw * 5.0 / 1023.0;
+
+    print("raw:");
+    print(raw);
+    print("volt:");
+    print(voltage);
+
+    // map مقدار خام به محدوده PWM (0..255)
+    var duty = map(raw, 0, 1023, 0, 255);
+    analog_write(9, duty);
+
+    delay_ms(500);
+}

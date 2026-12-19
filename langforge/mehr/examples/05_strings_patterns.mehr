@@ -1,0 +1,55 @@
+# مثال ۵ — متدهای رشته و الگوهای متداول
+var text = "Mehr Language"
+
+print(text.upper())            # MEHR LANGUAGE
+print(text.lower())            # mehr language
+print(text.len())              # 13
+print(text.contains("Lang"))  # true
+print(text.reverse())          # egaugnaL rheM
+print(text.trim())             # بدون فاصله اضافی
+print("a,b,c".split(","))      # [a, b, c]
+print("hello".starts("he"))    # true
+print("hello".ends("lo"))      # true
+
+# تجزیه رشته با split و پیمایش
+var csv = "قرمز,سبز,آبی"
+var colors = csv.split(",")
+for (c in colors) {
+    print("رنگ: " + c)
+}
+
+# شمارش حروف با حلقه روی رشته
+var word = "program"
+var vowel_count = 0
+for (ch in word) {
+    if (ch == "a" || ch == "e" || ch == "o") {
+        vowel_count = vowel_count + 1
+    }
+}
+print("تعداد صداهای a/e/o: " + str(vowel_count))
+
+# الگوی "انباشت" (Accumulator): جمع اعداد لیست
+var numbers = [12, 7, 3, 25, 8]
+var total = 0
+for (n in numbers) {
+    total = total + n
+}
+print("مجموع: " + str(total))          # 55
+
+# الگوی "جست‌وجوی بیشینه" (Find max)
+var biggest = numbers[0]
+for (n in numbers) {
+    if (n > biggest) {
+        biggest = n
+    }
+}
+print("بزرگ‌ترین: " + str(biggest))     # 25
+
+# الگوی "فیلتر" (Filter): لیست جدید از عناصر گذ‌شده از شرط
+var evens = []
+for (n in numbers) {
+    if (n % 2 == 0) {
+        push(evens, n)
+    }
+}
+print("زوج‌ها: " + str(evens))          # [12, 8]

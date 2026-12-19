@@ -1,0 +1,79 @@
+// تست کامل زبان پارسه — کامپایل به بایت‌کد و اجرا با VM
+
+var a = 10;
+var b = 3;
+print(a + b);        // 13
+print(a - b);        // 7
+print(a * b);        // 30
+print(a / b);        // 3 (تقسیم صحیح)
+print(a % b);        // 1
+
+var name = "Parseh";
+print(name);
+print("Hello, " + name);
+
+var flag = true;
+if (flag) {
+    print("درست است");
+} else {
+    print("نادرست است");
+}
+
+var x = 7;
+if (x > 5) {
+    print("بزرگتر");
+} else if (x > 3) {
+    print("متوسط");
+} else {
+    print("کوچک");
+}
+
+var i = 0;
+while (i < 3) {
+    print("i = " + i);
+    i = i + 1;
+}
+
+for (j = 0, 5) {
+    print("j = " + j);
+}
+
+fun add(x, y) {
+    return x + y;
+}
+print(add(2, 3));
+
+fun factorial(n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+print(factorial(10));
+
+fun fib(n) {
+    if (n < 2) {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+print(fib(20));
+
+fun greet(who) {
+    return "سلام " + who;
+}
+print(greet("دنیا"));
+
+print(1 == 1);
+print(1 != 2);
+print(2 < 3);
+print(3 >= 3);
+
+var neg = -5;
+print(neg);
+print(!true);
+print(!false);
+
+var d = 3.5;
+print(d);
+print(d + 1.5);

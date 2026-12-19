@@ -1,0 +1,14 @@
+// برنامه ۱ — Blink: چشمک‌زدن LED داخلی برد (معادل Blink آردوینو)
+// این فایل را به Arduino IDE یا PlatformIO (ESP32/Arduino) منتقل کنید
+
+setup {
+    pin_mode(2, OUTPUT);      // پین 2 حالت خروجی
+    print("Blink شروع شد");   // از سریال برای دیباگ
+}
+
+loop {
+    digital_write(2, HIGH);   // LED روشن
+    delay_ms(1000);           // یک ثانیه صبر
+    digital_write(2, LOW);    // LED خاموش
+    delay_ms(1000);           // یک ثانیه صبر
+}

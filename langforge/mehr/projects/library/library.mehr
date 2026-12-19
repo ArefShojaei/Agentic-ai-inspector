@@ -1,0 +1,124 @@
+# پروژه: مدیریت کتابخانه کوچک (Mini Library) به زبان مهر
+# مفاهیم: دیکشنری‌های تودرتو، لیست، توابع، حلقه‌ها، جست‌وجو و فیلتر
+
+# ---------- داده‌ها ----------
+var books = [
+    { "title": "فوت کره‌ای", "author": "عباس مارفیا", "year": 1384, "sold": 120 },
+    { "title": "من فردا می‌روم", "author": "محمد محمدی", "year": 1395, "sold": 85 },
+    { "title": "چهل سال تنهایی", "author": "گابریل گارسیا مارکز", "year": 1385, "sold": 300 },
+    { "title": "حکایت (نو)خیاو", "author": "عبدالرحمن مردادی", "year": 1398, "sold": 210 },
+    { "title": "باران در بهار", "author": "عبدالرحمن جلیل", "year": 1390, "sold": 95 },
+]
+
+# ---------- توابع کتابخانه ----------
+
+fun total_books() {
+    return len(books)
+}
+
+fun find_book(title) {
+    for (b in books) {
+        if (b["title"] == title) {
+            return b
+        }
+    }
+    return null
+}
+
+fun books_by_year(min_year) {
+    var result = []
+    for (b in books) {
+        if (b["year"] >= min_year) {
+            push(result, b)
+        }
+    }
+    return result
+}
+
+fun total_sold() {
+    var total = 0
+    for (b in books) {
+        total = total + b["sold"]
+    }
+    return total
+}
+
+fun best_seller() {
+    var best = books[0]
+    for (b in books) {
+        if (b["sold"] > best["sold"]) {
+            best = b
+        }
+    }
+    return best
+}
+
+fun add_book(title, author, year) {
+    var new_book = { "title": title, "author": author, "year": year, "sold": 0 }
+    push(books, new_book)
+    return new_book
+}
+
+fun remove_book(title) {
+    # حذف با ساخت لیست جدید بدون آن کتاب (مهر remove-while-parsing ندارد)
+    var kept = []
+    var removed = false
+    for (b in books) {
+        if (b["title"] == title && removed == false) {
+            removed = true
+            continue
+        }
+        push(kept, b)
+    }
+    if (removed) {
+        books = kept
+    }
+    return removed
+}
+
+fun report() {
+    print("======== گزارش کتابخانه ========")
+    print("تعداد کل کتاب‌ها: " + str(total_books()))
+    print("مجموع فروش: " + str(total_sold()))
+    var best = best_seller()
+    print("پرفروش‌ترین: " + best["title"] + " با " + str(best["sold"]) + " نسخه")
+    print("")
+    print("فهرست کامل:")
+    for (b in books) {
+        print("  «" + b["title"] + "» — " + b["author"] + " (" + str(b["year"]) + ")")
+    }
+}
+
+# ---------- استفاده ----------
+
+report()
+
+print("")
+print("--- افزودن کتاب جدید ---")
+add_book("کلیدر", "محمود دولت‌آبادی", 1378)
+print("پس از افزودن: " + str(total_books()) + " کتاب")
+print(find_book("کلیدر"))
+
+print("")
+print("--- جست‌وجو ---")
+var found = find_book("چهل سال تنهایی")
+if (found != null) {
+    print("پیدا شد: " + found["title"] + " نوشته " + found["author"])
+} else {
+    print("یافت نشد")
+}
+
+print("")
+print("--- کتاب‌های بعد از 1390 ---")
+var recent = books_by_year(1390)
+for (b in recent) {
+    print("  " + b["title"] + " (" + str(b["year"]) + ")")
+}
+
+print("")
+print("--- حذف کتاب ---")
+var ok = remove_book("باران در بهار")
+if (ok) {
+    print("حذف شد؛ تعداد فعلی: " + str(total_books()))
+}
+report()

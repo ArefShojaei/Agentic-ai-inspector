@@ -1,0 +1,99 @@
+// پروژه: ایستگاه هواشناسی هوشمند — سیمرغ روی ESP32
+// سناریو: خواندن سنسور دما (LM35 روی A0) و رطوبت خاک (A1)
+// اگر خاک خشک بود پمپ آبیاری (رله روی پین 5) روشن می‌شود
+// LED وضعیت: سبز = عادی، قرمز = هشدار
+// کل این منطق در زبان سیمرغ — بدون نوشتن C++
+
+// ---------- توابع کمکی (تعریف کاربر) ----------
+
+fun to_celsius(raw) {
+    // LM35: هر 10mV = 1°C؛ در ADC 12بیتی ESP32 (0..4095 ↔ 0..3.3V)
+    var voltage = raw * 3.3 / 4095.0;
+    return voltage * 100.0;
+}
+
+fun soil_percent(raw) {
+    // سنسور رطوبت خاک: 0 (خشک) تا 4095 (خیس) — درصد معکوس
+    return 100.0 - raw * 100.0 / 4095.0;
+}
+
+fun clamp(value, lo, hi) {
+    if (value < lo) {
+        return lo;
+    }
+    if (value > hi) {
+        return hi;
+    }
+    return value;
+}
+
+fun average3(a, b, c) {
+    return (a + b + c) / 3.0;
+}
+
+// ---------- وضعیت سراسری ----------
+
+var temp_alert = 0;        // آستانهٔ هشدار دما (°C)
+var soil_alert = 30;       // آستانهٔ هشدار رطوبت خاک (%)
+var dry_cycles = 0;        // چند پیاپی خشک بوده
+var samples = 0;           // شمار دفعات خواندن
+
+// ---------- برنامه ----------
+
+setup {
+    pin_mode(A0, INPUT);          // سنسور دما
+    pin_mode(A1, INPUT);          // سنسور رطوبت خاک
+    pin_mode(5, OUTPUT);         // رلهٔ پمپ آبیاری
+    pin_mode(18, OUTPUT);        // LED سبز
+    pin_mode(19, OUTPUT);        // LED قرمز
+
+    digital_write(5, LOW);       // پمپ خاموش
+    digital_write(18, HIGH);     // سبز روشن
+    digital_write(19, LOW);      // قرمز خاموش
+
+    print("=== ایستگاه هواشناسی سیمرغ ===");
+    print("راه‌اندازی کامل شد");
+}
+
+loop {
+    // سه نمونه از هر سنسور برای کاهش نویز
+    var t1 = to_celsius(analog_read(A0));
+    var t2 = to_celsius(analog_read(A0));
+    var t3 = to_celsius(analog_read(A0));
+    var temp = average3(t1, t2, t3);
+
+    var s1 = soil_percent(analog_read(A1));
+    var s2 = soil_percent(analog_read(A1));
+    var soil = average3(s1, s2, s2);
+
+    samples = samples + 1;
+    print("--- نمونه:");
+    print(samples);
+    print("temp (C):");
+    print(temp);
+    print("soil (%):");
+    print(soil);
+
+    // منطق آبیاری: اگر رطوبت زیر آستانه بود
+    if (soil < soil_alert) {
+        dry_cycles = dry_cycles + 1;
+        if (dry_cycles >= 3) {          // سه خوانایی پیاپی خشک → مطمئن هستیم
+            digital_write(5, HIGH);      // پمپ روشن
+            print("!! آبیاری فعال شد");
+        }
+    } else {
+        dry_cycles = 0;
+        digital_write(5, LOW);          // پمپ خاموش
+    }
+
+    // LED وضعیت
+    if (temp > 35 || soil < 20) {
+        digital_write(19, HIGH);        // قرمز: هشدار
+        digital_write(18, LOW);
+    } else {
+        digital_write(19, LOW);
+        digital_write(18, HIGH);         // سبز: عادی
+    }
+
+    delay_ms(2000);                    // هر ۲ ثانیه یک‌بار خواندن
+}

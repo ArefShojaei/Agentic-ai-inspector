@@ -1,0 +1,23 @@
+# مثال ۱ — متغیرها و انواع داده
+# در مهر با var متغیر تعریف می‌کنیم؛ نوع خودکار تشخیص داده می‌شود
+
+var age = 25              # عدد صحیح
+var price = 19.99         # عدد اعشاری
+var name = "سارا"          # رشته
+var is_student = true     # منطقی (true/false)
+var nothing = null        # تهی
+
+print(age)
+print(price)
+print(name)
+print(is_student)
+print(nothing)
+
+# رشته‌ها با + به هم می‌چسبند
+var full = "سلام، " + name + "!"
+print(full)
+
+# تبدیل نوع با توابع داخلی
+print("سن: " + str(age))
+print(int("42") + 1)
+print(float("3.5") + 0.5)

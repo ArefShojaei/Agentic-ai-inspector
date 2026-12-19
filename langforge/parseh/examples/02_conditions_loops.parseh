@@ -1,0 +1,37 @@
+// مثال ۲ — شرط‌ها و حلقه‌ها
+
+var score = 85;
+
+if (score >= 90) {
+    print("عالی");
+} else if (score >= 80) {
+    print("خوب");
+} else {
+    print("قابل بهبود");
+}
+
+// while: تا وقتی شرط برقرار است
+var i = 1;
+while (i <= 5) {
+    print("while: " + i);
+    i = i + 1;
+}
+
+// for عددی: for (i = start, end) — از start تا end-1
+for (j = 1, 6) {
+    print("for: " + j);
+}
+
+// شمارش معکوس با while
+var n = 5;
+while (n > 0) {
+    print("معکوس: " + n);
+    n = n - 1;
+}
+
+// تو در تو (جدول ضرب)
+for (a = 1, 4) {
+    for (b = 1, 4) {
+        print(a + " × " + b + " = " + a * b);
+    }
+}

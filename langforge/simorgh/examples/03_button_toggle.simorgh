@@ -1,0 +1,29 @@
+// برنامه ۳ — دکمه با debounce ساده (ورودی دیجیتال)
+// دکمه روی پین 2 (INPUT_PULLUP) → فشردن دکمه LED پین 8 را toggle می‌کند
+
+var last_state = HIGH;     // وضعیت قبلی دکمه
+var led_state = LOW;       // وضعیت LED
+
+setup {
+    pin_mode(2, INPUT_PULLUP);  // دکمه با pullup داخلی
+    pin_mode(8, OUTPUT);        // LED
+    print("button toggle آماده");
+}
+
+loop {
+    var state = digital_read(2);
+
+    // لبهٔ افت (HIGH → LOW) یعنی فشردن دکمه
+    if (state == LOW && last_state == HIGH) {
+        if (led_state == LOW) {
+            led_state = HIGH;
+        } else {
+            led_state = LOW;
+        }
+        digital_write(8, led_state);
+        print("toggle");
+    }
+
+    last_state = state;
+    delay_ms(20);   // debounce: ۲۰ms صبر
+}

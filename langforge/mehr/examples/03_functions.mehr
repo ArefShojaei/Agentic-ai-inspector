@@ -1,0 +1,47 @@
+# مثال ۳ — توابع و Closure (بستار)
+# تابع = قطعه کد قابل استفاده مجدد با پارامتر و مقدار برگشتی
+
+fun add(a, b) {
+    return a + b
+}
+
+fun greet(name, greeting) {
+    return greeting + "، " + name + "!"
+}
+
+print(add(3, 4))                     # 7
+print(greet("مهر", "درود"))           # درود، مهر!
+
+# بازگشتی (Recursion): فاکتوریل
+fun factorial(n) {
+    if (n <= 1) {
+        return 1
+    }
+    return n * factorial(n - 1)
+}
+print(factorial(10))                 # 3628800
+
+# فیبوناچی بازگشتی
+fun fib(n) {
+    if (n < 2) {
+        return n
+    }
+    return fib(n - 1) + fib(n - 2)
+}
+print(fib(15))                       # 610
+
+# Closure: تابع داخلی، متغیرهای تابع بیرونی را «به‌خاطر می‌سپارد»
+fun make_counter() {
+    var count = 0
+    fun next() {
+        count = count + 1
+        return count
+    }
+    return next
+}
+
+var c1 = make_counter()
+var c2 = make_counter()
+print(c1())   # 1
+print(c1())   # 2
+print(c2())   # 1  ← هر شمارنده حافظه مستقل دارد!
