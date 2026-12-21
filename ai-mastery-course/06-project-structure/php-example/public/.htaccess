@@ -1,0 +1,16 @@
+# Front controller redirect for Apache (not needed with the built-in server)
+# هدایت به فرانت‌کنترلر برای Apache (با سرور داخلی PHP لازم نیست)
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Serve existing files and directories (css, js) directly
+    # فایل‌ها و پوشه‌های موجود (css، js) مستقیم ارائه شوند
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Send everything else to index.php
+    # بقیه مسیرها به index.php بروند
+    RewriteRule ^ index.php [L]
+</IfModule>

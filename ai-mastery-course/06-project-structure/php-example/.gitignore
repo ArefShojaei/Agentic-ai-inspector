@@ -1,0 +1,13 @@
+# Dependencies / وابستگی‌ها
+vendor/
+
+# Environment file / فایل محیط
+.env
+
+# Runtime data / داده‌های زمان اجرا
+storage/db.sqlite
+storage/logs/
+
+# OS junk / زباله‌های سیستم‌عامل
+.DS_Store
+Thumbs.db

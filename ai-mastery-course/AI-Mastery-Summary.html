@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تسلط بر هوش مصنوعی برای برنامه‌نویسان — جمع‌بندی دوره</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+@page {
+    size: 720px 1020px;
+    margin: 0;
+}
+:root {
+    --c-bg: #F7F6F1;
+    --c-text: #1E2430;
+    --c-accent: #0E7490;
+    --c-accent-soft: #E3F0F2;
+    --c-muted: #5B6472;
+    --c-card: #FFFFFF;
+    --c-border: #E5E2D8;
+}
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 720px;
+    background: var(--c-bg);
+    color: var(--c-text);
+    font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+    font-size: 15px;
+    line-height: 1.9;
+}
+@media screen {
+    html {
+        height: auto;
+        display: flex;
+        justify-content: center;
+        background: #E8E6DE;
+    }
+    body {
+        margin: 20px auto;
+        box-shadow: 0 4px 30px rgba(30, 36, 48, 0.15);
+    }
+}
+
+/* ---------- Cover ---------- */
+.cover {
+    width: 720px;
+    height: 1020px;
+    box-sizing: border-box;
+    break-after: page;
+    overflow: hidden;
+    position: relative;
+    background: var(--c-bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 70px 64px;
+}
+.cover .deco-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid var(--c-accent);
+    opacity: 0.13;
+}
+.cover .ring-1 { width: 340px; height: 340px; top: -170px; left: -140px; }
+.cover .ring-2 { width: 140px; height: 140px; top: -75px; left: 60px; opacity: 0.08; }
+.cover .top-bar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 10px;
+    background: var(--c-accent);
+}
+.cover .top-bar .notch {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 180px;
+    height: 100%;
+    background: rgba(14, 116, 144, 0.35);
+}
+.cover-tag {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--c-accent);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 18px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+    margin-bottom: 34px;
+}
+.cover-title {
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.35;
+    margin: 0;
+}
+.cover-title.accent {
+    color: var(--c-accent);
+    margin-bottom: 10px;
+}
+.cover-subtitle {
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--c-muted);
+    line-height: 2;
+    margin: 18px 0 40px 0;
+    max-width: 520px;
+}
+.cover-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 56px;
+}
+.cover-chips .chip {
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+    border-radius: 999px;
+    padding: 7px 18px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--c-text);
+}
+.cover-chips .chip b { color: var(--c-accent); }
+.cover-summary {
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    font-size: 14.5px;
+    color: var(--c-text);
+    line-height: 2;
+}
+.cover-foot {
+    position: absolute;
+    bottom: 48px;
+    right: 64px;
+    left: 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    color: var(--c-muted);
+}
+.cover-foot b { color: var(--c-text); }
+
+/* ---------- Main content ---------- */
+.main-content {
+    padding: 58px 58px 44px 58px;
+}
+.chapter-header {
+    break-after: avoid;
+    break-inside: avoid;
+    margin-top: 26px;
+    margin-bottom: 14px;
+}
+.chapter-header:first-child { margin-top: 0; }
+.section-tag {
+    display: inline-block;
+    color: var(--c-accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+.section-title {
+    font-size: 25px;
+    font-weight: 900;
+    line-height: 1.5;
+    margin: 0 0 4px 0;
+}
+.section-title::after {
+    content: '';
+    display: block;
+    width: 64px;
+    height: 4px;
+    background: var(--c-accent);
+    border-radius: 2px;
+    margin-top: 10px;
+}
+.body-text {
+    margin: 0 0 12px 0;
+    text-align: justify;
+}
+.body-text b { color: var(--c-accent); }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 13.5px;
+}
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+th {
+    background: var(--c-accent-soft);
+    color: var(--c-text);
+    font-weight: 700;
+    padding: 10px 12px;
+    text-align: right;
+    border-bottom: 1px solid var(--c-border);
+}
+td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #EFEDE5;
+    vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: #FBFAF6; }
+.ltr { direction: ltr; unicode-bidi: embed; display: inline-block; }
+.usd::before { content: '$'; }
+.mono { font-family: 'DejaVu Sans Mono', 'Courier New', monospace; font-size: 12.5px; }
+
+.note {
+    break-inside: avoid;
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+    border-right: 4px solid var(--c-accent);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13.5px;
+    color: var(--c-muted);
+    margin: 12px 0 14px 0;
+    line-height: 1.9;
+}
+.note b { color: var(--c-text); }
+
+.card {
+    break-inside: avoid;
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+}
+.card-title {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+    color: var(--c-text);
+}
+.card-title .num {
+    display: inline-block;
+    background: var(--c-accent);
+    color: #fff;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 13px;
+    margin-left: 8px;
+}
+.card p { margin: 0; font-size: 13.5px; color: var(--c-text); }
+.card .when { color: var(--c-muted); font-size: 13px; }
+
+.grid-2 { display: flex; gap: 12px; margin-bottom: 12px; }
+.grid-2 > div { flex: 1; }
+.mini-card {
+    break-inside: avoid;
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+}
+.mini-card .t {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--c-accent);
+    margin-bottom: 3px;
+}
+.mini-card .d { font-size: 12.5px; color: var(--c-muted); line-height: 1.8; }
+
+.formula {
+    break-inside: avoid;
+    background: #1E2430;
+    color: #E8F2F4;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 12px 0 14px 0;
+    font-size: 14px;
+    line-height: 2.1;
+}
+.formula .hl { color: #7DD3E0; font-weight: 700; }
+.formula .en { direction: ltr; display: inline-block; font-family: 'DejaVu Sans Mono', monospace; font-size: 13px; }
+
+ol.decision { margin: 0; padding-right: 20px; }
+ol.decision li { margin-bottom: 7px; font-size: 14px; }
+ol.decision li b { color: var(--c-accent); }
+
+/* ---------- Ending ---------- */
+.ending {
+    width: 720px;
+    height: 1020px;
+    box-sizing: border-box;
+    break-before: page;
+    overflow: hidden;
+    position: relative;
+    background: #1E2430;
+    color: #E8E6DF;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 70px;
+}
+.ending .deco-ring { position: absolute; border-radius: 50%; border: 2px solid #7DD3E0; opacity: 0.12; }
+.ending .er-1 { width: 260px; height: 260px; bottom: 60px; left: 60px; opacity: 0.10; }
+.ending .er-2 { width: 160px; height: 160px; top: 70px; right: 70px; opacity: 0.08; }
+.ending-tag {
+    color: #7DD3E0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 26px;
+}
+.ending-title {
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1.5;
+    margin: 0 0 26px 0;
+    color: #FFFFFF;
+}
+.ending-text {
+    font-size: 15.5px;
+    line-height: 2.2;
+    color: #C9CCC7;
+    max-width: 520px;
+    text-align: justify;
+}
+.ending-text b { color: #7DD3E0; }
+.ending-foot {
+    position: absolute;
+    bottom: 60px;
+    right: 70px;
+    left: 70px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: #8B909A;
+    border-top: 1px solid #333A47;
+    padding-top: 18px;
+}
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div class="cover">
+    <div class="top-bar"><div class="notch"></div></div>
+    <div class="deco-ring ring-1"></div>
+    <div class="deco-ring ring-2"></div>
+
+    <div class="cover-tag">جمع‌بندی دوره — نسخه مرجع</div>
+
+    <h1 class="cover-title">تسلط بر<br>هوش مصنوعی</h1>
+    <h1 class="cover-title accent">برای برنامه‌نویسان</h1>
+
+    <div class="cover-subtitle">
+        خلاصه کل دوره در یک فایل: از شناخت مدل‌ها و انتخاب هوشمندانه تا پرامپت‌نویسی، ابزارها،
+        گردش کار پروژه و اسکیل‌نویسی — مرجع سریعی که همیشه کنار دستتان باشد.
+    </div>
+
+    <div class="cover-chips">
+        <div class="chip"><b>۱۰</b> فصل</div>
+        <div class="chip"><b>۸۸</b> فایل آموزشی</div>
+        <div class="chip"><b>۴</b> پروژه عملی PHP</div>
+        <div class="chip"><b>۷۵</b> اصطلاح</div>
+    </div>
+
+    <div class="cover-summary">
+        این سند جایگزین فصل‌های دوره نیست؛ تلفن همراه شما در طول مسیر است. جدول‌های مرجع
+        (قیمت مدل‌ها، درجه‌بندی، ابزارها)، فرمول‌های محاسبه، چک‌لیست‌ها و مسیر یادگیری
+        ۳۰ روزه همه اینجاست تا بدون گشتن در فایل‌ها، در چند ثانیه به خلاصه برسید.
+    </div>
+
+    <div class="cover-foot">
+        <span><b>دوره جامع از مقدماتی تا مرز تخصص</b></span>
+        <span>قیمت‌ها بر اساس دسامبر ۲۰۲۶</span>
+    </div>
+</div>
+
+<!-- ================= MAIN ================= -->
+<div class="main-content">
+
+    <!-- 1: نقشه راه -->
+    <div class="chapter-header">
+        <div class="section-tag">بخش ۱</div>
+        <h2 class="section-title">نقشه راه دوره در یک نگاه</h2>
+        </div>
+    <p class="body-text">
+        این دوره از «شناخت مدل‌ها» شروع می‌شود، به «صحبت با آن‌ها» (پرامپت) و «انتخاب ابزار» می‌رسد
+        و در پایان به «ساخت چیزهای واقعی» ختم می‌شود. ترتیب فصل‌ها تصادفی نیست؛ هر فصل پایه بعدی است.
+    </p>
+    <table>
+        <tr><th style="width:14%">فصل</th><th style="width:38%">موضوع</th><th>بعد از آن می‌توانید</th></tr>
+        <tr><td>۱</td><td>مدل‌های هوش مصنوعی</td><td>مدل مناسب هر کار را با محاسبه هزینه انتخاب کنید</td></tr>
+        <tr><td>۲</td><td>پرامپت‌نویسی</td><td>پرامپت حرفه‌ای با الگوهای استاندارد بنویسید</td></tr>
+        <tr><td>۳</td><td>مقایسه مدل‌ها</td><td>درجه هر مدل را از روی اسمش بخوانید و thinking را مدیریت کنید</td></tr>
+        <tr><td>۴</td><td>دسکتاپ در برابر CLI</td><td>ابزار درست (Claude Code، opencode و ...) را انتخاب کنید</td></tr>
+        <tr><td>۵</td><td>ساخت دستیار</td><td>در سه سطح دستیار بسازید — از پرامپت تا API</td></tr>
+        <tr><td>۶</td><td>فولدربندی پروژه</td><td>ساختار استاندارد PHP بسازید و برای AI بهینه کنید</td></tr>
+        <tr><td>۷</td><td>واژه‌نامه</td><td>۷۵ اصطلاح دنیای AI را بدون ابهام بفهمید</td></tr>
+        <tr><td>۸</td><td>گردش کار پروژه</td><td>یک پروژه را فاز‌به‌فاز با AI پیش ببرید و بن‌شدن را مدیریت کنید</td></tr>
+        <tr><td>۹</td><td>پروژه REST API</td><td>یک API کامل با JWT و SQLite از صفر بسازید و اجرا کنید</td></tr>
+        <tr><td>۱۰</td><td>اسکیل‌نویسی</td><td>پنج اسکیل آماده داشته باشید و اسکیل جدید بنویسید</td></tr>
+    </table>
+
+    <!-- 2: قیمت مدل‌ها -->
+    <div class="chapter-header">
+        <div class="section-tag">بخش ۲</div>
+        <h2 class="section-title">جدول مرجع مدل‌ها و قیمت</h2>
+        </div>
+    <p class="body-text">
+        قیمت‌ها به ازای هر <b>یک میلیون توکن (1M)</b> و فقط برای مدل‌های اصلی هر شرکت است.
+        ورودی یعنی متنی که می‌فرستید؛ خروجی یعنی متنی که مدل می‌سازد. خروجی همیشه گران‌تر است —
+        پس پرامپت کوتاه و هدفمند بنویسید.
+    </p>
+    <table>
+        <tr><th style="width:27%">مدل</th><th style="width:17%">سازنده</th><th style="width:14%">درجه</th><th style="width:21%">ورودی (1M)</th><th style="width:21%">خروجی (1M)</th></tr>
+        <tr><td><span class="ltr mono">claude-haiku-5-5</span></td><td>Anthropic</td><td>سبک</td><td><span class="ltr"><span class="usd"></span>0.10</span></td><td><span class="ltr"><span class="usd"></span>0.50</span></td></tr>
+        <tr><td><span class="ltr mono">claude-sonnet-5-5</span></td><td>Anthropic</td><td>متعادل</td><td><span class="ltr"><span class="usd"></span>2</span></td><td><span class="ltr"><span class="usd"></span>10</span></td></tr>
+        <tr><td><span class="ltr mono">claude-opus-5-5</span></td><td>Anthropic</td><td>قوی</td><td><span class="ltr"><span class="usd"></span>4</span></td><td><span class="ltr"><span class="usd"></span>20</span></td></tr>
+        <tr><td><span class="ltr mono">claude-fable-5-2</span></td><td>Anthropic</td><td>مرزی</td><td><span class="ltr"><span class="usd"></span>8</span></td><td><span class="ltr"><span class="usd"></span>40</span></td></tr>
+        <tr><td><span class="ltr mono">GPT-6 Luna</span></td><td>OpenAI</td><td>سبک</td><td><span class="ltr"><span class="usd"></span>0.10</span></td><td><span class="ltr"><span class="usd"></span>0.50</span></td></tr>
+        <tr><td><span class="ltr mono">GPT-6.2 Sol</span></td><td>OpenAI</td><td>متعادل</td><td><span class="ltr"><span class="usd"></span>2</span></td><td><span class="ltr"><span class="usd"></span>10</span></td></tr>
+        <tr><td><span class="ltr mono">GPT-6.3 Astra</span></td><td>OpenAI</td><td>مرزی</td><td><span class="ltr"><span class="usd"></span>8</span></td><td><span class="ltr"><span class="usd"></span>40</span></td></tr>
+        <tr><td><span class="ltr mono">Gemini 3.5 Flash-Lite</span></td><td>Google</td><td>سبک</td><td><span class="ltr"><span class="usd"></span>0.30</span></td><td><span class="ltr"><span class="usd"></span>2.50</span></td></tr>
+        <tr><td><span class="ltr mono">Gemini 3.8 Flash</span></td><td>Google</td><td>سبک+</td><td><span class="ltr"><span class="usd"></span>0.75</span></td><td><span class="ltr"><span class="usd"></span>3.75</span></td></tr>
+        <tr><td><span class="ltr mono">Gemini 3.1 Pro</span></td><td>Google</td><td>متعادل+</td><td><span class="ltr"><span class="usd"></span>2</span></td><td><span class="ltr"><span class="usd"></span>12</span></td></tr>
+        <tr><td><span class="ltr mono">Gemini 4 Carbon</span></td><td>Google</td><td>مرزی</td><td><span class="ltr"><span class="usd"></span>4</span></td><td><span class="ltr"><span class="usd"></span>20</span></td></tr>
+    </table>
+    <div class="note">
+        <b>قیمت‌ها دسامبر ۲۰۲۶ هستند و مدام تغییر می‌کنند.</b> دو راه صرفه‌جویی رسمی همیشه هست:
+        Batch API (پردازش غیرفوری، نصف قیمت) و کش پرامپت (برای ورودی تکراری، تا ۹۰٪ ارزان‌تر).
+        پیش از خرید، صفحه رسمی سازنده را چک کنید.
+    </div>
+
+    <!-- 3: درجه‌بندی -->
+    <div class="chapter-header">
+        <div class="section-tag">بخش ۳</div>
+        <h2 class="section-title">درجه مدل را از اسمش بخوانید</h2>
+        </div>
+    <p class="body-text">
+        هر شرکت اسم‌گذاری خودش را دارد، اما همه یک نردبان مشترک دارند. اگر اسم مدل را ببینید و درجه‌اش را
+        نشناسید، احتمالاً یا پول اضافه می‌دهید یا کیفیت کم می‌گیرید.
+    </p>
+    <table>
+        <tr><th style="width:16%">درجه</th><th style="width:28%">Anthropic</th><th style="width:28%">OpenAI</th><th>Google</th></tr>
+        <tr><td><b>سبک</b></td><td>Haiku</td><td>Luna</td><td>Flash-Lite و Flash</td></tr>
+        <tr><td><b>متعادل</b></td><td>Sonnet</td><td>Sol</td><td>Pro</td></tr>
+        <tr><td><b>قوی</b></td><td>Opus</td><td>—</td><td>—</td></tr>
+        <tr><td><b>مرزی</b></td><td>Fable و Mythos</td><td>Astra</td><td>Carbon (و عناصر)</td></tr>
+    </table>
+    <div class="note">
+        <b>ترفند حفظ‌کردن:</b> Anthropic از شاعران استفاده می‌کند (هایکو کوتاه و سریع → سونت متعادل →
+        اپوس اثر استادانه → افسانه مرزی). OpenAI از اجرام آسمانی (ماه → زمین → خورشید → ستارگان).
+        Google از سرعت (Flash) و عناصر (Carbon) برای مدل‌های مرزی.
+    </div>
+
+    <!-- 4: قواعد انتخاب -->
+    <div class="chapter-header">
+        <div class="section-tag">بخش ۴</div>
+        <h2 class="section-title">انتخاب مدل — درخت تصمیم ۶۰ ثانیه‌ای</h2>
+        </div>
+    <p class="body-text">
+        پنج فاکتور انتخاب: نوع کار، هزینه، سرعت، پنجره کانتکست و محیط اجرا. اما در عمل،
+        این شش سؤال به تنهایی جواب می‌دهد:
+    </p>
+    <ol class="decision">
+        <li>کار <b>حجیم و ساده</b> است؟ (دسته‌بندی، برچسب، خلاصه کوتاه) → مدل سبک: Haiku / Luna / Flash</li>
+        <li><b>کدنویسی یا نوشتن روزمره</b> است؟ → مدل متعادل: Sonnet / Sol / Pro</li>
+        <li><b>طراحی معماری یا مسئله سخت</b> است؟ → قوی یا مرزی + تفکر روشن: Opus / Fable / Astra / Carbon</li>
+        <li><b>داده روز</b> لازم داری؟ (تغییرات API، خبر) → ابزاری با جستجوی وب یا خودت جستجو کن و متن را بده</li>
+        <li><b>تردیدی</b>؟ → از متعادل شروع کن؛ اگر جواب ضعیف بود، فقط یک درجه بالاتر برو</li>
+    </ol>
+
+    <!-- 5: محاسبه هزینه -->
+    <div class="chapter-header">
+        <div class="section-tag">بخش ۵</div>
+        <h2 class="section-title">محاسبه هزینه — فرمول و مثال</h2>
+        </div>
+    <div class="formula">
+        هزینه = <span class="hl">(توکن ورودی × قیمت ورودی + توکن خروجی × قیمت خروجی) ÷ 1,000,000</span><br>
+        <span class="en">cost = (in_tokens × in_price + out_tokens × out_price) / 1M</span>
+    </div>
+    <p class="body-text">
+        تقریب مفید: هر ۱۰۰۰ کلمه فارسی حدود ۱۵۰۰ تا ۲۰۰۰ توکن است (انگلیسی حدود ۱۳۰۰).
+        حالا یک مثال واقعی — تولید یک endpoint کامل با <span class="ltr mono">claude-sonnet-5-5</span>:
+        ورودی ۸ هزار توکن (پرامپت + فایل‌های مرتبط)، خروجی ۳ هزار توکن:
+    </p>
+    <div class="formula">
+        <span class="en">(8,000 × <span class="usd"></span>2 + 3,000 × <span class="usd"></span>10) ÷ 1M = (<span class="usd"></span>16 + <span class="usd"></span>30) ÷ 1M = <span class="usd"></span>0.046</span><br>
+        یعنی فقط <span class="hl">۴.۶ سنت</span> — همان کار با مدل مرزی Fable حدود <span class="hl">۱۸ سنت</span>
+    </div>
+
+    <!-- 6: الگوهای پرامپت -->
+    <div class="chapter-header">
+        <div class="section-tag">بخش ۶</div>
+        <h2 class="section-title">الگوهای پرامپت — کدام برای کدام کار</h2>
+        </div>
+    <table>
+        <tr><th style="width:22%">الگو</th><th style="width:38%">کی استفاده کنیم</th><th>جوهره الگو</th></tr>
+        <tr><td><span class="ltr">Zero-shot</span></td><td>کار ساده و روشن</td><td>فقط دستور دقیق</td></tr>
+        <tr><td><span class="ltr">Few-shot</span></td><td>قالب خروجی مهم است</td><td>۲ تا ۳ مثال واقعی بده</td></tr>
+        <tr><td><span class="ltr">Chain-of-Thought</span></td><td>مسئله چندمرحله‌ای و باگ منطقی</td><td>«قدم‌به‌قدم فکر کن بعد جواب بده»</td></tr>
+        <tr><td><span class="ltr">ReAct</span></td><td>ایجنت با ابزار</td><td>تفکر ← عمل ← مشاهده ← تکرار</td></tr>
+        <tr><td><span class="ltr">RTF</span></td><td>کارهای روزمره سریع</td><td>نقش + وظیفه + قالب</td></tr>
+        <tr><td><span class="ltr">CO-STAR</span></td><td>پرامپت‌های جامع و مهم</td><td>کانتکست، هدف، سبک، لحن، مخاطب، قالب پاسخ</td></tr>
+        <tr><td><span class="ltr">RISEN</span></td><td>دستورالعمل‌های اجرایی</td><td>نقش، دستور، گام‌ها، هدف نهایی، محدودیت‌ها</td></tr>
+        <tr><td><span class="ltr">Meta-prompt</span></td><td>ساخت پرامپت تخصصی</td><td>از مدل بخواه خودش پرامپت بنویسد</td></tr>
+    </table>
+
+    <!-- 7: آناتومی پرامپت -->
+    <div class="chapter-header">
+        <div class="section-tag">بخش ۷</div>
+        <h2 class="section-title">آناتومی پرامپت خوب — شش جزء</h2>
+        </div>
+    <div class="grid-2">
+        <div class="mini-card"><div class="t">۱. نقش</div><div class="d">«تو توسعه‌دهنده ارشد PHP هستی» — قاب ذهنی مدل را روشن می‌کند</div></div>
+        <div class="mini-card"><div class="t">۲. وظیفه</div><div class="d">یک فعل مشخص: بساز، اصلاح کن، تحلیل کن — نه چند کار در یک پرامپت</div></div>
+    </div>
+    <div class="grid-2">
+        <div class="mini-card"><div class="t">۳. کانتکست</div><div class="d">نسخه PHP، فریم‌ورک، محیط، فایل‌های مرتبط — بدون حدس‌زدن مدل</div></div>
+        <div class="mini-card"><div class="t">۴. مثال</div><div class="d">نمونه ورودی/خروجی واقعی؛ مدل از مثال بهتر از توضیح می‌فهمد</div></div>
+    </div>
+    <div class="grid-2">
+        <div class="mini-card"><div class="t">۵. محدودیت‌ها</div><div class="d">چیزهایی که نباید بکند: «بدون پکیج بیرونی»، «فقط این فایل را تغییر بده»</div></div>
+        <div class="mini-card"><div class="t">۶. فرمت خروجی</div><div class="d">JSON؟ فایل کامل؟ فقط تابع؟ — دقیقاً بگویید چه شکلی تحویل بدهد</div></div>
+    </div>
+
+    <!-- 8: ابزارها -->
+    <div class="chapter-header">
+        <div class="section-tag">بخش ۸</div>
+        <h2 class="section-title">ابزارها — کدام برای کدام کسی</h2>
+        </div>
+    <table>
+        <tr><th style="width:20%">ابزار</th><th style="width:22%">نوع</th><th>نقطه قوت اصلی</th></tr>
+        <tr><td><span class="ltr">Claude Code</span></td><td>CLI رسمی</td><td>کیفیت کد و اکوسیستم: اسکیل، زیرایجنت، MCP</td></tr>
+        <tr><td><span class="ltr">Codex CLI</span></td><td>CLI متن‌باز</td><td>اتصال مستقیم به اشتراک ChatGPT</td></tr>
+        <tr><td><span class="ltr">Gemini CLI</span></td><td>CLI رسمی</td><td>پنجره کانتکست بزرگ و هزینه پایین</td></tr>
+        <tr><td><span class="ltr">opencode</span></td><td>CLI متن‌باز</td><td>چند‌پروایدر (۲۰۰+) با یک کانفیگ</td></tr>
+        <tr><td><span class="ltr">OpenClaw</span></td><td>دستیار خودمیزبان</td><td>همیشه‌روشن در اپ‌های چت؛ واگذاری کد به opencode</td></tr>
+        <tr><td><span class="ltr">OpenRouter</span></td><td>روتر API</td><td>یک کلید برای همه مدل‌ها؛ مدل‌های :free با لیمیت روزانه</td></tr>
+    </table>
+    <div class="note">
+        <b>سه پروفایل:</b> گاهی سؤال دارید → چت وب رایگان. برنامه‌نویس جدی → یک CLI اصلی + یک چت وب.
+        حرفه‌ای/تیم → CLI + روتر چندمدلی + فایل‌های راهنمای پروژه.
+        مدل‌های رایگان OpenRouter: ۵۰ درخواست در روز (با خرید یک‌بار اعتبار ۱۰ دلاری: ۱۰۰۰ در روز).
+    </div>
+
+    <!-- 9: چک‌لیست ۷ فازی -->
+    <div class="chapter-header">
+        <div class="section-tag">بخش ۹</div>
+        <h2 class="section-title">چک‌لیست پروژه — هفت فاز از صفر تا صد</h2>
+        </div>
+    <div class="card">
+        <div class="card-title"><span class="num">۰</span>تعریف و سند نیازمندی</div>
+        <p>با پرامپت «مصاحبه‌گر» از مدل بخواهید سؤال‌های درست بپرسد تا PRD کوتاه ساخته شود. ابهام‌ها همین‌جا حل شوند.</p>
+    </div>
+    <div class="card">
+        <div class="card-title"><span class="num">۱</span>انتخاب مدل و ابزار</div>
+        <p>جدول «کار → مدل» بکشید: معماری با مدل قوی، کد روزمره با متعادل، کارهای حجیم ساده با سبک.</p>
+    </div>
+    <div class="card">
+        <div class="card-title"><span class="num">۲</span>آماده‌سازی پروژه</div>
+        <p>فولدربندی استاندارد + فایل CLAUDE.md (یا AGENTS.md) + git init. این فایل‌ها حافظه پایدار پروژه‌اند.</p>
+    </div>
+    <div class="card">
+        <div class="card-title"><span class="num">۳</span>کدنویسی</div>
+        <p>چرخه: پرامپت کوچک ← بازبینی diff ← تست ← کامیت. هر پرامپت یک هدف؛ صف تسک، نه همه‌کار‌یکجا.</p>
+    </div>
+    <div class="card">
+        <div class="card-title"><span class="num">۴</span>دیباگ</div>
+        <p>ارور کامل + کد مرتبط + کانتکست بدهید. «کار نمی‌کنه» یک باگ‌ریپورت نیست.</p>
+    </div>
+    <div class="card">
+        <div class="card-title"><span class="num">۵</span>بازبینی و تست</div>
+        <p>ریفیو امنیتی با چک‌لیست (XSS، SQL Injection، اعتبارسنجی) + نوشتن تست برای منطق اصلی.</p>
+    </div>
+    <div class="card">
+        <div class="card-title"><span class="num">۶</span>مستندسازی و دپلوی</div>
+        <p>تولید README و مستندات با مدل، چک‌لیست دپلوی، و تحویل. کار تمام؛ مستندات باقی می‌ماند.</p>
+    </div>
+
+    <!-- 10: بحران‌ها -->
+    <div class="chapter-header">
+        <div class="section-tag">بخش ۱۰</div>
+        <h2 class="section-title">وقتی چیزها خراب می‌شود</h2>
+        </div>
+    <div class="grid-2">
+        <div class="mini-card"><div class="t">اَکانت بَن شد</div><div class="d">قبل: git منظم + مستندات + چند پروایدر. حین: OpenRouter یا opencode با کلید دیگر. بعد: بازیابی کانتکست از CLAUDE.md</div></div>
+        <div class="mini-card"><div class="t">محدودیت نرخ</div><div class="d">درخواست‌ها را بازه‌ای کنید؛ کارهای ساده را به مدل سبک منتقل کنید</div></div>
+    </div>
+    <div class="grid-2">
+        <div class="mini-card"><div class="t">خروجی بد</div><div class="d">اول پرامپت را اصلاح کن (۳ مرحله: کجاست؟ چی می‌خوام؟ چه قالبی؟) — بعد از همه‌جا مدل را عوض کن</div></div>
+        <div class="mini-card"><div class="t">توهم‌زایی در کد</div><div class="d">تابع خیالی ساخت؟ مستندات رسمی را در پرامپت بده و بگو «فقط از این APIها استفاده کن»</div></div>
+    </div>
+
+    <!-- 11: اصطلاحات -->
+    <div class="chapter-header">
+        <div class="section-tag">بخش ۱۱</div>
+        <h2 class="section-title">پانزده اصطلاح حیاتی</h2>
+        </div>
+    <table>
+        <tr><th style="width:30%">اصطلاح</th><th>یک خط</th></tr>
+        <tr><td>توکن (token)</td><td>واحد پرداخت و سنجش؛ همه‌چیز با آن حساب می‌شود</td></tr>
+        <tr><td>پنجره کانتکست</td><td>حافظه کوتاه‌مدت مدل؛ پر شود، اطلاعات قدیمی می‌روند</td></tr>
+        <tr><td>پرامپت سیستمی</td><td>شخصیت و قوانین ثابت دستیار؛ زیر همه پیام‌ها می‌نشیند</td></tr>
+        <tr><td>مهندسی کانتکست</td><td>هنر انتخاب «چیزی که مدل می‌بیند» — مهم‌تر از پرامپت‌نویسی صرف</td></tr>
+        <tr><td>ایجنت (agent)</td><td>مدلی که در حلقه فکر-عمل-مشاهده خودش کار را تمام می‌کند</td></tr>
+        <tr><td>ایجنت‌محور (agentic)</td><td>روش کاری که ایجنت‌ها مسئولیت اجرا را می‌گیرند</td></tr>
+        <tr><td>زیرایجنت</td><td>ایجنت کوچک که ایجنت اصلی برای کارهای جزئی صدا می‌زند</td></tr>
+        <tr><td>MCP</td><td>پروتکل استاندارد وصل‌کردن ابزار (دیتابیس، مرورگر و ...) به مدل</td></tr>
+        <tr><td>اسکیل (skill)</td><td>فایل دستورالعمل پایدار که مدل را در یک حوزه متخصص می‌کند</td></tr>
+        <tr><td>تفکر (thinking)</td><td>استدلال داخلی قبل از جواب؛ دقیق‌تر ولی توکن‌خور</td></tr>
+        <tr><td>جستجوی وب</td><td>دسترسی مدل به داده روز — با تأخیر و هزینه اضافه</td></tr>
+        <tr><td>توهم‌زایی</td><td>جواب مطمئنِ غلط؛ با مستندات و بازبینی مهار می‌شود</td></tr>
+        <tr><td>مرز دانش</td><td>تاریخ قطع داده‌های آموزشی مدل؛ بعدش فقط با جستجو</td></tr>
+        <tr><td>روتر مدل</td><td>واسط یکپارچه (مثل OpenRouter) برای چند مدل با یک کلید</td></tr>
+        <tr><td>کش پرامپت</td><td>ورودی تکراری را ارزان می‌کند — تا ۹۰٪ صرفه‌جویی</td></tr>
+    </table>
+
+    <!-- 12: مسیر ۳۰ روزه -->
+    <div class="chapter-header">
+        <div class="section-tag">بخش ۱۲</div>
+        <h2 class="section-title">مسیر یادگیری ۳۰ روزه</h2>
+        </div>
+    <table>
+        <tr><th style="width:18%">هفته</th><th style="width:40%">تمرکز</th><th>خروجی هفته</th></tr>
+        <tr><td>اول</td><td>فصل ۱ و ۲ — مدل‌ها + پرامپت‌نویسی</td><td>انتخاب مدل آگاهانه + ۱۰ پرامپت تمرینی</td></tr>
+        <tr><td>دوم</td><td>فصل ۳ و ۴ — درجه‌ها + ابزارها</td><td>نصب اولین CLI و اولین کار واقعی با آن</td></tr>
+        <tr><td>سوم</td><td>فصل ۵، ۶ و ۸ — دستیار، ساختار، گردش کار</td><td>دستیار خودتان + ساختار آماده برای پروژه</td></tr>
+        <tr><td>چهارم</td><td>فصل ۹ و ۱۰ — پروژه REST API + اسکیل‌ها</td><td>API کارکن + دست‌کم دو اسکیل شخصی</td></tr>
+    </table>
+    <p class="body-text" style="margin-top:14px">
+        قاعده ساده: هر روز یک ساعت خواندن با تمرین، از پنج ساعت مطالعه بدون تمرین بهتر است.
+        این دوره را با چشم نمی‌شود گذراند — با انگشتان روی کیبورد.
+    </p>
+
+</div>
+
+<!-- ================= ENDING ================= -->
+<div class="ending">
+    <div class="deco-ring er-1"></div>
+    <div class="deco-ring er-2"></div>
+
+    <div class="ending-tag">پایان جمع‌بندی — شروع تمرین</div>
+    <h2 class="ending-title">از مقدماتی<br>تا مرز تخصص</h2>
+    <div class="ending-text">
+        مرز بین «کاربر AI» و «مهندس AI» با مدرک یا حافظه تعیین نمی‌شود؛ با <b>عادت‌های کاری</b> تعیین می‌شود:
+        مدل درست برای کار درست، پرامپت ساختاریافته، بازبینی انسانی، git منظم و حافظه پایدار برای پروژه.
+        این جمع‌بندی وقتی ارزش دارد که در دل پروژه واقعی باز شود. فصل ۹ را باز کنید، سرور را بالا بیاورید
+        و اولین درخواست را بفرستید — <b>همین امروز.</b>
+    </div>
+
+    <div class="ending-foot">
+        <span>دوره جامع تسلط بر هوش مصنوعی برای برنامه‌نویسان</span>
+        <span>جمع‌بندی مرجع — دسامبر ۲۰۲۶</span>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+/* Minimal RTL stylesheet for the sample shop */
+/* استایل مینیمال راست‌به‌چپ برای فروشگاه نمونه */
+
+body {
+    font-family: Tahoma, "Vazirmatn", sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1rem;
+    line-height: 1.8;
+    color: #222;
+    background: #fafafa;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 0.5rem;
+}
+
+.brand {
+    font-weight: bold;
+    color: #222;
+    text-decoration: none;
+}
+
+nav a {
+    margin-inline-start: 1rem;
+    color: #06c;
+    text-decoration: none;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 0.5rem;
+    text-align: right;
+}
+
+th {
+    background: #f0f0f0;
+}
+
+footer {
+    margin-top: 2rem;
+    color: #888;
+    font-size: 0.8rem;
+}
