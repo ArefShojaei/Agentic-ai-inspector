@@ -1,0 +1,32 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{namespace}};
+
+use Cores\Architecture\Request;
+use Cores\Architecture\Response;
+
+/**
+ * {{class}} — کنترلر نازک؛ منطق را به سرویس بسپار (هستهٔ ۳)
+ */
+final class {{class}}
+{
+    /** GET resourceهای مرتبط */
+    public function index(Request $request, array $params): Response
+    {
+        return Response::json(['data' => []]);
+    }
+
+    /** GET یک رکورد: /items/{id} */
+    public function show(Request $request, array $params): Response
+    {
+        return Response::json(['id' => $params['id'] ?? null]);
+    }
+
+    /** POST ساخت رکورد جدید */
+    public function store(Request $request, array $params): Response
+    {
+        return Response::json(['created' => true], 201);
+    }
+}
