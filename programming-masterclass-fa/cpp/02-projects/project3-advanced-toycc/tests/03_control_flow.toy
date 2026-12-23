@@ -1,0 +1,48 @@
+// تست ۳: if/else، while، for، عملگرهای منطقی
+var x = 7;
+if (x > 5) {
+    print "big";
+} else {
+    print "small";
+}
+
+if (x < 5) print "a"; else print "b";
+
+var i = 0;
+var sum = 0;
+while (i < 10) {
+    sum = sum + i;
+    i = i + 1;
+}
+print sum;
+
+for (var j = 1; j <= 5; j = j + 1) {
+    print j;
+}
+
+// for بدون شرط → حلقهٔ بی‌نهایت با break نداریم؛ پس با شرط
+var k = 0;
+for (; k < 3; k = k + 1) {
+    print "tick";
+}
+
+// تو در تو
+for (var a = 0; a < 3; a = a + 1) {
+    for (var b = 0; b < 2; b = b + 1) {
+        print a + b;
+    }
+}
+
+// short-circuit: سمت راست ارزیابی نمی‌شود اگر لازم نباشد
+var called = 0;
+fun bump() {
+    called = called + 1;
+    return true;
+}
+var r = false and bump();
+print called;
+r = true or bump();
+print called;
+r = true and bump();
+print called;
+print r;

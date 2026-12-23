@@ -1,0 +1,16 @@
+@layout Shared/Layout
+@model object
+
+<h2>دربارهٔ MiniMVC</h2>
+<div class="card">
+<p>این برنامه روی یک فریم‌ورک MVC دست‌ساز اجرا می‌شود:</p>
+<ul>
+  <li>Attribute routing: [HttpGet("/posts/{id:int}")]</li>
+  <li>Model binding از route / query / JSON body</li>
+  <li>Validation با [Required] / [MaxLength] / [Range]</li>
+  <li>ViewEngine اختصاصی Razor-lite با layout</li>
+  <li>DI container با constructor injection</li>
+  <li>Middleware pipeline با Use/next</li>
+</ul>
+<p>همه با HttpListener و reflection — بدون ASP.NET و بدون هیچ پکیج NuGet.</p>
+</div>

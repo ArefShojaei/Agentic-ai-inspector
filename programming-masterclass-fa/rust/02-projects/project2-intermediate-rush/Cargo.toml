@@ -1,0 +1,9 @@
+[package]
+name = "rush"
+version = "0.1.0"
+edition = "2021"
+description = "mini shell فارسی — فقط با std کتابخانهٔ استاندارد"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+# عمداً خالی: tokenizer/parser/executor همه دستی نوشته شده‌اند

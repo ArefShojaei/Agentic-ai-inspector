@@ -1,0 +1,7 @@
+// تست ۱: چاپ و مقادیر پایه
+print "hello toy";
+print 42;
+print 3.14;
+print true;
+print false;
+print nil;

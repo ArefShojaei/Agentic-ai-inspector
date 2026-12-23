@@ -1,0 +1,40 @@
+# examples/fib.parsik — فیبوناچی: بازگشتی و حلقه‌ای
+# اجرا: java ParsikMain examples/fib.parsik
+
+# ── ۱) بازگشتی ──
+fun fib(n) {
+    if (n < 2) return n;
+    return fib(n - 1) + fib(n - 2);
+}
+
+print("فيبوناچی بازگشتی:");
+for (var i = 0; i < 12; i = i + 1) {
+    print("fib(" + i + ") = " + fib(i));
+}
+
+# ── ۲) حلقه‌ای با دو متغیر (سریع‌تر — O(n)) ──
+fun fibFast(n) {
+    var a = 0;
+    var b = 1;
+    for (var i = 0; i < n; i = i + 1) {
+        var t = a + b;
+        a = b;
+        b = t;
+    }
+    return a;
+}
+
+print("");
+print("fibFast(60) = " + fibFast(60));   # بازگشتیِ ساده این‌جا غرق می‌شود!
+
+# ── ۳) while ──
+print("");
+var x = 100;
+while (x > 90) {
+    print("x = " + x);
+    x = x - 4;
+}
+
+# ── ۴) foreach روی آرایه ──
+var ده_تایی = [fib(7), fib(8), fib(9)];
+for (v in ده_تایی) print("عضو: " + v);

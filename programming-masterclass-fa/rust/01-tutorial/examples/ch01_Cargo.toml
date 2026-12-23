@@ -1,0 +1,24 @@
+# فصل ۱ — نمونهٔ Cargo.toml تحلیل‌شده (این فایل کامپایل نمی‌شود؛ فقط مستند است)
+# محل درست این فایل: ریشهٔ پروژهٔ cargo
+
+[package]                       # metadata پروژه
+name = "my-app"                 # نام crate و باینری خروجی
+version = "0.1.0"               # semver — وابستگی‌ها با این نسخه constraint می‌گیرند
+edition = "2021"                # نسخهٔ «قواعد زبان» (2015/2018/2021/2024)
+authors = ["شما <you@example.com>"]
+description = "اپ نمونه"
+license = "MIT OR Apache-2.0"   # برای publish در crates.io لازم است
+
+[dependencies]                  # وابستگی‌های runtime از crates.io
+# rand = "0.8"                 # یعنی ^0.8 (سازگار با 0.8.x)
+# serde = { version = "1", features = ["derive"] }   # با feature flag
+
+[dev-dependencies]              # فقط برای تست‌ها
+# assert_cmd = "2"
+
+[profile.release]               # تنظیمات build بهینه
+opt-level = 3                   # سطح بهینه‌سازی 0..=3
+lto = true                      # link-time optimization
+# panic = "abort"              # unwind را خاموش می‌کند — باینری کوچکتر
+
+# نکته: فایل Cargo.lock نسخه‌های دقیق را قفل می‌کند و باید در git باشد (برای binary ها)

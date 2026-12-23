@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- پروژهٔ ۳: MiniMVC — فریم‌ورک MVC دست‌ساز شبیه mini-ASP.NET (HttpListener + reflection) -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>MiniMvc</RootNamespace>
+  </PropertyGroup>
+
+  <!-- کپی view ها (قالب‌های Razor-lite) کنار خروجی build -->
+  <ItemGroup>
+    <None Include="SampleApp/Views/**/*.view" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

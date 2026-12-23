@@ -1,0 +1,9 @@
+@layout Shared/Layout
+@model MiniMvc.SampleApp.Models.Post
+
+<article class="card">
+  <h2>@Model.Title</h2>
+  <p class="meta">✍ @Model.Author — @Model.PublishedAt — شناسه @Model.Id</p>
+  <p>@Model.Body</p>
+  <p><a href="/posts">← همهٔ پست‌ها</a></p>
+</article>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>{{.Title}} — داشبورد restapi</title>
+<style>
+  :root { --bg:#0f172a; --fg:#e2e8f0; --accent:#38bdf8; --ok:#34d399; --warn:#fbbf24; --card:#1e293b; }
+  body { font-family: system-ui, sans-serif; background:var(--bg); color:var(--fg); margin:2rem auto; max-width:60rem; direction:rtl; }
+  h1 { color:var(--accent); }
+  a { color:var(--accent); text-decoration:none; }
+  .card { background:var(--card); border-radius:.75rem; padding:1rem 1.25rem; margin:.75rem 0; }
+  table { width:100%; border-collapse:collapse; }
+  th,td { text-align:right; padding:.5rem .75rem; border-bottom:1px solid #334155; }
+  th { color:var(--accent); }
+  .done { color:var(--ok); text-decoration:line-through; }
+  .open { color:var(--warn); }
+  .bad { color:#f87171; }
+  form.inline { display:inline; }
+  button { background:var(--accent); color:#0f172a; border:0; border-radius:.4rem; padding:.35rem .8rem; cursor:pointer; font-weight:bold; }
+  button.danger { background:#f87171; }
+  input,textarea { background:#0f172a; color:var(--fg); border:1px solid #334155; border-radius:.4rem; padding:.4rem .6rem; width:100%; box-sizing:border-box; }
+  .row { display:flex; gap:1rem; } .row > * { flex:1; }
+  .stats { display:flex; gap:1rem; margin:1rem 0; }
+  .stats .card { flex:1; text-align:center; }
+  .stats b { font-size:1.6rem; color:var(--accent); display:block; }
+  code { background:#334155; padding:.1rem .4rem; border-radius:.3rem; }
+</style>
+</head>
+<body>
+{{template "body" .}}
+</body>
+</html>

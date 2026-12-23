@@ -1,0 +1,40 @@
+{{define "body"}}
+<h1>پروژه‌ها</h1>
+
+<div class="stats">
+  <div class="card"><b>{{.Stats.Projects}}</b>پروژه</div>
+  <div class="card"><b>{{.Stats.InProgress}}</b>تسک باز</div>
+  <div class="card"><b>{{.Stats.Done}}</b>تسک انجام‌شده</div>
+</div>
+
+<div class="card">
+  <h3>پروژهٔ جدید</h3>
+  <form method="POST" action="/projects">
+    <div class="row">
+      <div><label>نام *</label><input name="name" required></div>
+      <div><label>مالک</label><input name="owner"></div>
+    </div>
+    <p><label>توضیح</label><textarea name="description" rows="2"></textarea></p>
+    <button type="submit">افزودن</button>
+  </form>
+</div>
+
+<table class="card">
+  <tr><th>#</th><th>نام</th><th>مالک</th><th>تسک‌ها</th><th></th></tr>
+  {{range .Projects}}
+  <tr>
+    <td>{{.ID}}</td>
+    <td><a href="/projects/{{.ID}}">{{.Name}}</a></td>
+    <td>{{if .Owner}}{{.Owner}}{{else}}—{{end}}</td>
+    <td>{{index $.TaskCounts .ID}}</td>
+    <td>
+      <form class="inline" method="POST" action="/projects/{{.ID}}/delete">
+        <button class="danger" type="submit">حذف</button>
+      </form>
+    </td>
+  </tr>
+  {{else}}
+  <tr><td colspan="5">هنوز پروژه‌ای نیست — اولین را بسازید.</td></tr>
+  {{end}}
+</table>
+{{end}}

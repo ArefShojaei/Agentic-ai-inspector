@@ -1,0 +1,43 @@
+// تست ۷: وراثت — override و فراخوانی super.method()
+class Animal {
+    init(name) {
+        this.name = name;
+    }
+    speak() {
+        return this.name + " makes a sound";
+    }
+    intro() {
+        return "I am " + this.name;
+    }
+}
+
+class Dog < Animal {
+    init(name, toy) {
+        super.init(name);
+        this.toy = toy;
+    }
+    speak() {
+        return this.name + " says woof";
+    }
+    fetch() {
+        return this.name + " fetches " + this.toy;
+    }
+}
+
+class Cat < Animal {
+    speak() {
+        return super.speak() + " (meow)";
+    }
+}
+
+var a = Animal("generic");
+print a.speak();
+print a.intro();
+
+var d = Dog("rex", "ball");
+print d.speak();       // override شده
+print d.intro();       // از Animal به ارث رسیده
+print d.fetch();
+
+var c = Cat("tom");
+print c.speak();       // super.speak() + پسوند

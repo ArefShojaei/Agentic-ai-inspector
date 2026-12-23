@@ -1,0 +1,30 @@
+// تست ۶: کلاس‌ها — init، فیلدها، this، متدها، کلاس به‌عنوان مقدار
+class Point {
+    init(x, y) {
+        this.x = x;
+        this.y = y;
+    }
+    show() {
+        return "P(" + this.x + "," + this.y + ")";
+    }
+    norm2() {
+        return this.x * this.x + this.y * this.y;
+    }
+}
+
+var p1 = Point(3, 4);
+print p1.show();
+print p1.norm2();
+
+// فیلد از بیرون هم قابل دسترسی/تغییر است (dynamic field)
+p1.x = 10;
+print p1.show();
+
+// چند instance مستقل
+var p2 = Point(1, 1);
+print p2.show();
+print p1.show();
+
+// ارجاع به متد بدون فراخوانی → bound method
+var m = p2.norm2;
+print m();

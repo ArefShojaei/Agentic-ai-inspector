@@ -1,0 +1,46 @@
+// تست ۵: closureها — capture متغیر محلی، به‌اشتراک‌گذاری state
+fun makeCounter() {
+    var count = 0;
+    fun inc() {
+        count = count + 1;
+        return count;
+    }
+    return inc;
+}
+var c1 = makeCounter();
+var c2 = makeCounter();
+print c1();
+print c1();
+print c2();   // مستقل از c1 → 1
+
+// دو closure روی یک متغیر مشترک
+fun makePair() {
+    var shared = 100;
+    fun get() { return shared; }
+    fun set(v) { shared = v; }
+    // برگرداندن هر دو با یک تابع ساده
+    fun choose(which) {
+        if (which == 0) return get;
+        return set;
+    }
+    return choose;
+}
+var pick = makePair();
+var setter = pick(1);
+setter(55);
+var getter = pick(0);
+print getter();
+
+// closure تودرتو عمیق
+fun outer() {
+    var a = "A";
+    fun middle() {
+        var b = "B";
+        fun inner() {
+            return a + b;
+        }
+        return inner;
+    }
+    return middle();
+}
+print outer()();

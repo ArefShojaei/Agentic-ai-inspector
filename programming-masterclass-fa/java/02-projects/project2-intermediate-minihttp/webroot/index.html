@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>دفترچه — دموی MiniHTTP</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f4f5f7; margin: 0; padding: 2rem; }
+  h1 { color: #1a3c6e; }
+  .note { background: white; border-radius: 10px; padding: 1rem 1.2rem; margin: .7rem 0;
+          box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .note h3 { margin: 0 0 .4rem; }
+  .meta { color: #888; font-size: .8rem; }
+  button { cursor: pointer; border: none; border-radius: 6px; padding: .4rem .9rem; }
+  .del { background: #e34; color: white; }
+  .add { background: #2a7; color: white; }
+  input, textarea { width: 100%; box-sizing: border-box; padding: .5rem; margin: .3rem 0;
+                    border: 1px solid #ccc; border-radius: 6px; }
+  #toast { position: fixed; bottom: 1rem; right: 1rem; padding: .6rem 1rem;
+            background: #1a3c6e; color: white; border-radius: 8px; display: none; }
+</style>
+</head>
+<body>
+<h1>📘 دفترچه — دموی MiniHTTP</h1>
+<p>این صفحه از وب‌سرور دست‌ساز ما سرو می‌شود؛ دکمه‌ها با <code>fetch</code> به API می‌روند.</p>
+
+<div class="note">
+  <h3>افزودن یادداشت</h3>
+  <input id="title" placeholder="عنوان…">
+  <textarea id="body" rows="2" placeholder="متن…"></textarea>
+  <button class="add" onclick="addNote()">افزودن</button>
+</div>
+
+<div id="list"></div>
+<div id="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

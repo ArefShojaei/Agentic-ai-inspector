@@ -1,0 +1,48 @@
+// تست ۸: فشار روی GC (mark-sweep) — هزاران شیء موقت + نگه‌داشتن چند reference
+// اگر sweep اشتباه چیزی را زنده جمع کند، خروجی غلط می‌شود.
+
+class Node {
+    init(v) {
+        this.v = v;
+    }
+    get() {
+        return this.v;
+    }
+}
+
+// تابعی که مقدار زندهٔ روی heap می‌سازد و رها می‌شود
+fun churn(n) {
+    var acc = 0;
+    for (var i = 0; i < n; i = i + 1) {
+        var node = Node(i);
+        acc = acc + node.get();
+    }
+    return acc;
+}
+
+// مجموع 0..4999 = 4999*5000/2
+print churn(5000);
+
+// دو مقدار زنده که باید در طول GCها زنده بمانند
+var keep1 = Node(111);
+var keep2 = Node(222);
+
+// موج دوم garbage + چند رشتهٔ موقت (ObjString هم GC-managed است)
+for (var i = 0; i < 3000; i = i + 1) {
+    var s = "temp-" + i;
+}
+
+// بعد از دو موج GC، مقادیر نگه‌داشته‌شده هنوز درست‌اند
+print keep1.get();
+print keep2.get();
+
+// closure زنده روی متغیر محلی — باید از sweep نجات پیدا کند
+fun makeHolder() {
+    var secret = 777;
+    fun get() { return secret; }
+    return get;
+}
+var h = makeHolder();
+print h();
+
+print "gc-stress-done";

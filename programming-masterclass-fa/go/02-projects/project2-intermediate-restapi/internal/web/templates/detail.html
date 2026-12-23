@@ -1,0 +1,41 @@
+{{define "body"}}
+<h1><a href="/projects">پروژه‌ها</a> / {{.Project.Name}}</h1>
+<div class="card">
+  {{if .Project.Description}}<p>{{.Project.Description}}</p>{{end}}
+  {{if .Project.Owner}}<p>مالک: {{.Project.Owner}}</p>{{end}}
+  <p><code>GET /api/projects/{{.Project.ID}}</code></p>
+</div>
+
+<div class="card">
+  <h3>تسک جدید</h3>
+  <form method="POST" action="/projects/{{.Project.ID}}/tasks">
+    <div class="row">
+      <div><label>عنوان *</label><input name="title" required></div>
+      <div><label>اولویت (۱-۵)</label><input name="priority" type="number" min="1" max="5" value="3"></div>
+    </div>
+    <p><button type="submit">افزودن تسک</button></p>
+  </form>
+</div>
+
+<table class="card">
+  <tr><th>#</th><th>عنوان</th><th>اولویت</th><th>وضعیت</th><th>عملیات</th></tr>
+  {{range .Tasks}}
+  <tr>
+    <td>{{.ID}}</td>
+    <td class="{{if .Done}}done{{else}}open{{end}}">{{.Title}}</td>
+    <td>P{{.Priority}}</td>
+    <td>{{if .Done}}انجام‌شده{{else}}باز{{end}}</td>
+    <td>
+      {{if .Done}}
+      <form class="inline" method="POST" action="/tasks/{{.ID}}/reopen"><button>بازگشایی</button></form>
+      {{else}}
+      <form class="inline" method="POST" action="/tasks/{{.ID}}/done"><button>انجام شد</button></form>
+      {{end}}
+      <form class="inline" method="POST" action="/tasks/{{.ID}}/delete"><button class="danger">حذف</button></form>
+    </td>
+  </tr>
+  {{else}}
+  <tr><td colspan="5">تسکی نیست — یکی اضافه کنید.</td></tr>
+  {{end}}
+</table>
+{{end}}

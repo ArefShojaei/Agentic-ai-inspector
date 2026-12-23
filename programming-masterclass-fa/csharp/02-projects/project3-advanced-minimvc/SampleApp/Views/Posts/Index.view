@@ -1,0 +1,18 @@
+@layout Shared/Layout
+@model MiniMvc.SampleApp.Controllers.PostsListViewModel
+
+<h2>همهٔ پست‌ها (@Model.Posts.Count)</h2>
+
+@foreach (var post in Model.Posts)
+{
+<div class="card">
+  <h3><a href="/posts/@post.Id">@post.Title</a></h3>
+  <p>@post.Excerpt</p>
+  <p class="meta">✍ @post.Author — @post.PublishedAt
+    @foreach (var tag in post.Tags)
+    {
+    <span class="tag">@tag</span>
+    }
+  </p>
+</div>
+}

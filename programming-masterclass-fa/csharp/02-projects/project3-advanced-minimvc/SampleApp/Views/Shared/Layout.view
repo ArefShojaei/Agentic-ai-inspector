@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>MiniMVC Blog</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; direction: rtl; }
+    header { border-bottom: 2px solid #e2e8f0; padding-bottom: .5rem; display: flex; justify-content: space-between; }
+    nav a { margin-right: .8rem; }
+    .card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+    .tag { background: #edf2f7; border-radius: 4px; padding: 0 .4rem; font-size: .8rem; }
+    .meta { color: #718096; font-size: .85rem; }
+    .error { color: #c53030; }
+    form p label { display: block; font-weight: 600; }
+    input, textarea { width: 100%; padding: .4rem; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>🧩 MiniMVC Blog</h1>
+  <nav>
+    <a href="/">خانه</a>
+    <a href="/posts">پست‌ها</a>
+    <a href="/api/posts">API</a>
+    <a href="/about">درباره</a>
+  </nav>
+</header>
+<main>
+@{ RenderBody(); }
+</main>
+<footer class="meta">MiniMVC — فریم‌ورک دست‌ساز MVC با reflection، بدون ASP.NET</footer>
+</body>
+</html>

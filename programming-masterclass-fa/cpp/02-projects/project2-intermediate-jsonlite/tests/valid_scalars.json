@@ -1,0 +1,12 @@
+{
+  "n": null,
+  "t": true,
+  "f": false,
+  "i": 42,
+  "neg": -17,
+  "d": 2.5,
+  "exp": 1.5e-5,
+  "s": "",
+  "unicode": "سلام دنیا",
+  "escapes": "line1\nline2\ttab\"quote\\slash\u0041"
+}

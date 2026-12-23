@@ -1,0 +1,11 @@
+@layout Shared/Layout
+@model MiniMvc.SampleApp.Models.CreatePostRequest
+
+<h2>پست جدید</h2>
+<form method="post" action="/api/posts">
+  <p><label>عنوان (حداقل ۳، حداکثر ۸۰)<input name="Title" required></label></p>
+  <p><label>نویسنده<input name="Author" required></label></p>
+  <p><label>متن<textarea name="Body" rows="5" required></textarea></label></p>
+  <p><button>ارسال به API (JSON)</button></p>
+</form>
+<p class="meta">این فرم به /api/posts می‌فرستد — validation توسط [Required] و [MinLength] انجام و خطای 400 برگردانده می‌شود.</p>

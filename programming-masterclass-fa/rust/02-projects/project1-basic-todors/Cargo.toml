@@ -1,0 +1,9 @@
+[package]
+name = "todors"
+version = "0.1.0"
+edition = "2021"
+description = "اپ مدیریت کارها (todo) — فقط با std کتابخانهٔ استاندارد"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+# عمداً خالی — همه‌چیز با std نوشته شده تا آموزشی باشد (JSON دستی!)

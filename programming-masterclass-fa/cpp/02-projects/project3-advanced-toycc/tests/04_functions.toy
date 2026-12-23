@@ -1,0 +1,43 @@
+// تست ۴: توابع، بازگشتی، مقدار پیش‌فرض return
+fun add(a, b) {
+    return a + b;
+}
+print add(3, 4);
+
+fun fib(n) {
+    if (n <= 1) return n;
+    return fib(n - 2) + fib(n - 1);
+}
+print fib(15);
+
+fun noReturn() {
+    var x = 1;
+}
+print noReturn();
+
+fun early(n) {
+    if (n > 0) return "pos";
+    return "neg";
+}
+print early(5);
+print early(-5);
+
+// توابع به‌عنوان مقدار (first-class)
+var f = add;
+print f(10, 20);
+
+// فراخوانی زنجیره‌ای
+fun makeAdder(n) {
+    fun adder(x) {
+        return x + n;
+    }
+    return adder;
+}
+var add5 = makeAdder(5);
+print add5(100);
+
+// تابع محلی داخل block
+{
+    fun local() { return "inner"; }
+    print local();
+}

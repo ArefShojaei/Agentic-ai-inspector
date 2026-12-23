@@ -1,0 +1,15 @@
+[package]
+name = "rustos"
+version = "0.1.0"
+edition = "2018"
+description = "هستهٔ OS آموزشی x86_64 — no_std (blog-os style)"
+
+# تنها وابستگی خارجی: bootloader (چرخهٔ boot را برای ما هندل می‌کند)
+[dependencies]
+bootloader = "0.9.23"
+
+[profile.dev]
+panic = "abort"     # در no_std unwind نداریم
+
+[profile.release]
+panic = "abort"

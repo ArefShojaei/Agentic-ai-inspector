@@ -1,0 +1,68 @@
+# examples/functions.parsik — توابع first-class و الگوهای تابعی
+# اجرا: java ParsikMain examples/functions.parsik
+
+# ── تابع به عنوان آرگومان و خروجی ──
+fun اعمال(فهرست, تبدیل) {
+    var نتیجه = [];
+    for (v in فهرست) push(نتیجه, تبدیل(v));
+    return نتیجه;
+}
+fun فیلتر(فهرست, شرط) {
+    var نتیجه = [];
+    for (v in فهرست) if (شرط(v)) push(نتیجه, v);
+    return نتیجه;
+}
+fun جمع(فهرست) {
+    var s = 0;
+    for (v in فهرست) s = s + v;
+    return s;
+}
+
+var اعداد = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+print("map ×2:      " + اعمال(اعداد, fun(x) { return x * 2; }));
+print("map +10:     " + اعمال(اعداد, fun(x) { return x + 10; }));
+print("فردها:       " + فیلتر(اعداد, fun(x) { return x % 2 == 1; }));
+print("بزرگ از ۵:   " + فیلتر(اعداد, fun(x) { return x > 5; }));
+print("مجموع همه:   " + جمع(اعداد));
+print("مجموع زوج‌ها: " + جمع(فیلتر(اعداد, fun(x) { return x % 2 == 0; })));
+
+# ── بازگشت با چند مقدار: آرایه ──
+fun minmax(فهرست) {
+    var lo = فهرست[0];
+    var hi = فهرست[0];
+    for (v in فهرست) {
+        if (v < lo) lo = v;
+        if (v > hi) hi = v;
+    }
+    return [lo, hi];
+}
+var mm = minmax(اعداد);
+print("min: " + mm[0] + " , max: " + mm[1]);
+
+# ── recursion: مثلث پاسکال ──
+fun fact(n) {
+    if (n <= 1) return 1;
+    return n * fact(n - 1);
+}
+fun ترکیب(n, k) { return fact(n) / (fact(k) * fact(n - k)); }
+print("C(10,3) = " + ترکیب(10, 3));
+
+# ── خود-فراخوانی: fibonacci با memo (نگاشت!) ──
+var حافظه = {};
+fun fibMemo(n) {
+    if (n < 2) return n;
+    var ذخیره = حافظه[n];
+    if (ذخیره != nil) return ذخیره;
+    var نتیجه = fibMemo(n - 1) + fibMemo(n - 2);
+    حافظه[n] = نتیجه;
+    return نتیجه;
+}
+print("fibMemo(80) = " + fibMemo(80));     # بدون memo غیرممکن بود!
+
+# ── توابع native ──
+print("clock: " + clock());
+print("type(اعداد): " + type(اعداد));
+print("type(\"متن\"): " + type("متن"));
+print("type(3.14): " + type(3.14));
+print("str(42) + !: " + str(42) + "!");
